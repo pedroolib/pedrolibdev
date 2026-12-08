@@ -41,6 +41,15 @@
   --ink: #000000;
   --line: #222222;
   --dim-brightness: 0.75;
+
+  /* Motion tokens. Strong curves: built-in ease-out is too weak for UI. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* enters and exits */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); /* on-screen size changes */
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1); /* side panels */
+  --duration-fast: 150ms; /* hover, small fades, every exit */
+  --duration-reveal: 300ms; /* scroll fade-up */
+  --duration-panel: 300ms; /* case-study drawer enter */
+  --duration-expand: 400ms; /* Playground see more / see less */
 }
 
 /* Warm overlay matches --ink and hides most of the iron grid behind text.
@@ -181,10 +190,19 @@ html {
      Firefox simply falls back to its default scrollbar. */
 }
 
-/* Minecraft iron-block scrollbar.
-   (Chromium/Safari/Edge; Firefox gets its default. NOTE: do NOT combine
-   `scrollbar-width` on html with these rules — in Chromium it switches to
-   native thin rendering and IGNORES them.) */
+/* Scrollbar hidden (the page still scrolls normally). */
+html {
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Minecraft iron-block scrollbar, kept for later. To use it, delete the two
+   rules above and uncomment this block. (Chromium/Safari/Edge; Firefox gets
+   its default. NOTE: do NOT combine `scrollbar-width` on html with these
+   rules — in Chromium it switches to native thin rendering and IGNORES them.)
 ::-webkit-scrollbar {
   width: 20px;
 }
@@ -205,6 +223,7 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   filter: brightness(1.2);
 }
+*/
 
 main,
 .site-intro {
@@ -299,7 +318,7 @@ button {
 .work-card img:not(.slide-img),
 .work-thumb {
   filter: blur(var(--column-blur, 0.5px)) brightness(var(--column-brightness, var(--dim-brightness)));
-  transition: filter 150ms ease-out;
+  transition: filter var(--duration-fast) ease;
 }
 
 /* Scroll reveal: cards, photos and individual paragraphs fade up on entry.
@@ -310,8 +329,8 @@ button {
     opacity: 0;
     transform: translateY(12px);
     transition:
-      opacity 300ms ease-out,
-      transform 300ms ease-out;
+      opacity var(--duration-reveal) var(--ease-out),
+      transform var(--duration-reveal) var(--ease-out);
   }
   .reveal.in {
     opacity: 1;
@@ -322,30 +341,30 @@ button {
 /* Every visual in a column shares the same dim/active state. */
 .about-photo {
   filter: brightness(var(--column-brightness, var(--dim-brightness)));
-  transition: filter 150ms ease-out;
+  transition: filter var(--duration-fast) ease;
 }
 
 .about-texts {
   filter: brightness(var(--column-brightness, var(--dim-brightness)));
-  transition: filter 150ms ease-out;
+  transition: filter var(--duration-fast) ease;
 }
 
 /* Work/Playground titles stay subdued until their column is active. */
 .work-card .work-title {
   color: var(--dim);
-  transition: color 150ms ease-out;
+  transition: color var(--duration-fast) ease;
 }
 
 /* All card letters transition together with their column. */
 .work-card .text-dim,
 .work-card .text-muted {
-  transition: color 150ms ease-out;
+  transition: color var(--duration-fast) ease;
 }
 
 /* About photos are slightly soft until their column is active. */
 .about-photo .about-photo-img {
   filter: blur(var(--column-blur, 0.5px));
-  transition: filter 150ms ease-out;
+  transition: filter var(--duration-fast) ease;
 }
 
 /* Hovering or focusing one item brightens every visual in that column. */
@@ -398,7 +417,7 @@ button {
 
 /* Cards, images, labels, and section titles light up as one column. */
 .col-stack h2 {
-  transition: color 150ms ease-out;
+  transition: color var(--duration-fast) ease;
 }
 
 .col-stack:has(.work-card:hover, .about-photo:hover, .about-texts:hover) .work-title,
@@ -424,10 +443,10 @@ button {
   .about-texts p.reveal,
   .about-texts h3.reveal {
     transition:
-      opacity 300ms ease-out,
-      transform 300ms ease-out,
-      filter 150ms ease-out,
-      color 150ms ease-out;
+      opacity var(--duration-reveal) var(--ease-out),
+      transform var(--duration-reveal) var(--ease-out),
+      filter var(--duration-fast) ease,
+      color var(--duration-fast) ease;
   }
 }
 
@@ -491,54 +510,45 @@ dialog:not([open]) {
   display: none;
 }
 
-/* Case-study panels: slide in from the right, back out on close */
-dialog[open] {
-  animation: dialog-in 250ms ease-out;
+/* Case-study panels: a drawer from the right. Transitions, not keyframes,
+   so a close during the opening reverses from where the panel is. The script
+   adds .closing, waits DIALOG_CLOSE_MS, then closes the dialog. */
+dialog {
+  transition:
+    opacity var(--duration-panel) var(--ease-drawer),
+    transform var(--duration-panel) var(--ease-drawer);
 }
 
-dialog[open]::backdrop {
-  animation: backdrop-in 250ms ease-out;
+@starting-style {
+  dialog[open] {
+    opacity: 0;
+    transform: translateX(48px);
+  }
 }
 
-/* Keep in step with DIALOG_CLOSE_MS in index.astro. */
+/* Keep --duration-fast in step with DIALOG_CLOSE_MS in index.astro. */
 dialog.closing {
-  animation: dialog-out 150ms ease-out;
-}
-
-@keyframes dialog-in {
-  from {
-    opacity: 0;
-    transform: translateX(48px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes dialog-out {
-  from {
-    opacity: 1;
-    transform: none;
-  }
-  to {
-    opacity: 0;
-    transform: translateX(48px);
-  }
-}
-
-@keyframes backdrop-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+  opacity: 0;
+  transform: translateX(48px);
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-out);
 }
 
 /* Light enough that the block texture stays visible behind the panel. */
 dialog::backdrop {
   background: rgba(0, 0, 0, 0.35);
+  transition: opacity var(--duration-panel) var(--ease-out);
+}
+
+@starting-style {
+  dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+dialog.closing::backdrop {
+  opacity: 0;
+  transition-duration: var(--duration-fast);
 }
 
 h1,
@@ -580,7 +590,7 @@ h2 {
   top: var(--my, 50%);
   transform: translate(14px, 18px);
   opacity: 0;
-  transition: opacity 150ms ease;
+  transition: opacity var(--duration-fast) var(--ease-out);
   background: #fff;
   color: #000;
   border-radius: 9999px;
@@ -747,6 +757,8 @@ h2 {
   }
 }
 
+/* Reduced motion means no movement, not no feedback: fades and color
+   changes stay, slides and spins go. (.reveal is already opt-in above.) */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -755,14 +767,23 @@ h2 {
   *::before,
   *::after {
     animation: none !important;
-    transition: none !important;
+  }
+  /* The drawer only fades. */
+  dialog,
+  dialog.closing {
+    transform: none;
+  }
+  @starting-style {
+    dialog[open] {
+      transform: none;
+    }
   }
 }
 
 
 /* Phones: the nav shows the name only after the header name scrolls away. */
 #nav-name {
-  transition: opacity 200ms ease;
+  transition: opacity var(--duration-fast) var(--ease-out);
 }
 
 .site-nav:not(.show-name) #nav-name {
@@ -1102,7 +1123,7 @@ h2 {
 }
 
 .pg-cards.is-animating {
-  transition: max-height 600ms ease;
+  transition: max-height var(--duration-expand) var(--ease-in-out);
 }
 
 .pg-cards.is-animating.is-opening {
