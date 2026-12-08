@@ -1468,7 +1468,7 @@ const discs = [
     </div>
 
     <script>
-      import { syncDemoVideoPlayback, watchCardActivity } from '../scripts/demo-video-playback.js';
+      import { syncDemoVideoPlayback } from '../scripts/demo-video-playback.js';
       import Lenis from 'lenis';
 
       const toggle = document.getElementById('contact-toggle');
@@ -1571,7 +1571,7 @@ const discs = [
             if (k === i) img.removeAttribute('hidden');
             else img.setAttribute('hidden', '');
           });
-          zone?.querySelectorAll('video').forEach((v) => syncDemoVideoPlayback(v, v.dataset.active === '1'));
+          zone?.querySelectorAll('video').forEach((v) => syncDemoVideoPlayback(v, v.dataset.onScreen === '1'));
           if (cap) {
             const text = slides[i]?.getAttribute('alt') || '';
             cap.textContent = `${String(i + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')} — ${text}`;
@@ -1660,9 +1660,11 @@ const discs = [
         const PEEK = 180; // px of the first hidden row that shows under the fade
         let open = false;
 
+        // Distance from the top of the list content, whatever pgCards.scrollTop is.
+        const offsetInList = (el) => el.getBoundingClientRect().top - pgCards.getBoundingClientRect().top + pgCards.scrollTop;
         const cutHeight = () => {
           const next = cards[twoCols.matches ? 4 : 3];
-          return next ? next.getBoundingClientRect().top - pgCards.getBoundingClientRect().top + PEEK : null;
+          return next ? offsetInList(next) + PEEK : null;
         };
         const setButton = () => {
           pgBtn.innerHTML = open ? 'See less <span aria-hidden="true">↑</span>' : 'See more <span aria-hidden="true">↓</span>';
@@ -1679,23 +1681,37 @@ const discs = [
           pgCards.style.setProperty('--pg-h', `${h}px`);
           pgCards.classList.add('is-collapsed');
         };
+        // Runs fn once the list's own max-height transition ends (or after a
+        // fallback timeout). Transitions inside the cards bubble up as well, so
+        // they are ignored. A new expand or collapse cancels the pending one.
+        let cancelPending = () => {};
         const afterTransition = (fn) => {
-          let done = false;
+          cancelPending();
+          const onEnd = (e) => {
+            if (e.target === pgCards && e.propertyName === 'max-height') finish();
+          };
+          const timer = setTimeout(() => finish(), REDUCED_MOTION ? 0 : 700);
+          const stop = () => {
+            pgCards.removeEventListener('transitionend', onEnd);
+            clearTimeout(timer);
+            cancelPending = () => {};
+          };
           const finish = () => {
-            if (done) return;
-            done = true;
+            stop();
             pgCards.classList.remove('is-animating', 'is-opening');
             fn();
           };
-          pgCards.addEventListener('transitionend', finish, { once: true });
-          setTimeout(finish, REDUCED_MOTION ? 0 : 700);
+          pgCards.addEventListener('transitionend', onEnd);
+          cancelPending = stop;
         };
         const expand = (animate = true) => {
           if (open) return;
           open = true;
           setButton();
+          cancelPending();
           if (!animate) {
-            pgCards.classList.remove('is-collapsed');
+            pgCards.classList.remove('is-collapsed', 'is-animating', 'is-opening');
+            pgCards.scrollTop = 0;
             return;
           }
           pgCards.classList.add('is-animating', 'is-opening');
@@ -1708,8 +1724,11 @@ const discs = [
           if (h === null) return;
           open = false;
           setButton();
-          // Start from the full height so max-height can animate down.
-          pgCards.style.setProperty('--pg-h', `${pgCards.scrollHeight}px`);
+          cancelPending();
+          // Start from the current height (full, or partway through an
+          // interrupted See more) so max-height animates down from there.
+          pgCards.classList.remove('is-animating', 'is-opening');
+          pgCards.style.setProperty('--pg-h', `${pgCards.getBoundingClientRect().height}px`);
           pgCards.classList.add('is-collapsed');
           void pgCards.offsetHeight;
           pgCards.classList.add('is-animating');
@@ -1734,8 +1753,10 @@ const discs = [
         // Keyboard users who tab into a hidden card get the whole list.
         pgCards.addEventListener('focusin', (e) => {
           if (open || !(e.target instanceof HTMLElement)) return;
-          const bottom = pgCards.getBoundingClientRect().top + (cutHeight() ?? 0) - PEEK;
-          if (e.target.getBoundingClientRect().top >= bottom) expand(false);
+          const cut = cutHeight();
+          if (cut === null || offsetInList(e.target) < cut - PEEK) return;
+          expand(false);
+          e.target.scrollIntoView({ block: 'nearest' });
         });
 
         // The resume PDF links to pedrolib.dev/#smart-tractor, which can sit below the cut.
@@ -1941,20 +1962,19 @@ const discs = [
         });
       }
 
-      // Card videos show their poster and play only while the card is hovered
-      // or keyboard-focused, so nothing moves unless the reader asks for it
-      // (WCAG 2.2.2). Reduced-motion users keep the still poster.
-      if (!REDUCED_MOTION) {
-        document.querySelectorAll('.work-card').forEach((card) => {
-          const videos = Array.from(card.querySelectorAll('video'));
-          if (!videos.length) return;
-          watchCardActivity(card, (active) => {
-            videos.forEach((v) => {
-              v.dataset.active = active ? '1' : '0';
-              syncDemoVideoPlayback(v, active);
-            });
+      // Card videos play on their own while they are on screen and pause
+      // when they scroll away, so off-screen videos cost nothing.
+      // Reduced-motion users keep the still poster.
+      if (!REDUCED_MOTION && 'IntersectionObserver' in window) {
+        const videoObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            const v = entry.target;
+            if (!(v instanceof HTMLVideoElement)) return;
+            v.dataset.onScreen = entry.isIntersecting ? '1' : '0';
+            syncDemoVideoPlayback(v, entry.isIntersecting);
           });
-        });
+        }, { rootMargin: '100px 0px' });
+        document.querySelectorAll('.work-card video').forEach((v) => videoObserver.observe(v));
       }
 
       // Scroll reveal: images and paragraphs fade up the first time they are
