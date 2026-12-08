@@ -99,17 +99,17 @@ const awards = [
   { year: '2026', what: 'Carrier Keep It Cool Hackathon, Monterrey (SentinelBox)', result: '1st place', tier: 'challenge', icon: 'blue-ice' },
   { year: '2026', what: 'RoboBoat 2026, autonomous surface vehicle competition (VantTec)', result: 'Top Latin American team', tier: 'challenge', icon: 'oak-boat' },
   { year: '2023', what: 'AI hardware research talks: ENLACE conference, UC San Diego, and UCSD-ENLACE-México Symposium', result: 'Invited talk', tier: 'goal', icon: 'book-and-quill' },
-  { year: '2018–21', what: 'Infomatrix World Finals, Bucharest (3rd place worldwide). Robomatrix (2nd place continental). Named a "SOLACYT Legend"', result: '3rd worldwide', tier: 'challenge', icon: 'compass' },
+  { year: '2018–21', what: 'Infomatrix World Finals, Bucharest (3rd place worldwide). Robomatrix (2nd place continental). Named a “SOLACYT Legend”', result: '3rd worldwide', tier: 'challenge', icon: 'compass' },
   { year: '2021', what: 'NASEF Farmcraft, representing Mexico', result: '1st place worldwide', tier: 'challenge', icon: 'golden-hoe' },
   { year: '2023–24', what: 'FRC Regionals: Hermosillo 2024 (3rd place) and Monterrey 2023 (5th place)', result: 'Spirit and Imagery Awards', tier: 'goal', icon: 'firework-rocket' },
   { year: '2023', what: 'Baja California State Youth Award, Science and Technology', result: 'Honorable mention', tier: 'goal', icon: 'emerald' },
   { year: '2021', what: 'World Robot Olympiad Mexico', result: '3rd place national', tier: 'goal', icon: 'redstone-dust' },
-  { year: '2024–26', what: "Flag football league champion: men's 2025 and 2026, mixed 2025, and 2024 with finals MVP", result: '4 league titles', tier: 'challenge', icon: 'totem-of-undying' },
+  { year: '2024–26', what: "Flag football league champion: men’s 2025 and 2026, mixed 2025, and 2024 with finals MVP", result: '4 league titles', tier: 'challenge', icon: 'totem-of-undying' },
 ];
 
 const volunteering = [
   { year: '2025–26', what: 'FTC software mentor, Botbusters (4 teams). Robotics teacher, SMALC (class of 25 children)', result: 'Mentor and teacher', tier: 'help', icon: 'enchanted-book' },
-  { year: '2023–24', what: "Mexicali: robot STEM booth at the Intuitive race, and activities at 3 children's homes", result: 'Volunteer', tier: 'help', icon: 'cake' },
+  { year: '2023–24', what: "Mexicali: robot STEM booth at the Intuitive race, and activities at 3 children’s homes", result: 'Volunteer', tier: 'help', icon: 'cake' },
 ];
 
 // Same groups as the resume's Skills section.
@@ -170,6 +170,31 @@ const work = [
 ];
 
 const playground = [
+  {
+    title: 'AgroZumo — FreeRTOS SMP, CAN, Raspberry Pi Pico',
+    desc: 'A four-student team project for an embedded systems course. A Zumo 2040 scale tractor gets its pose from a ceiling camera through a Pico 2 W and a 500 kbps CAN bus, and takes audio tone commands. With FreeRTOS SMP on both chips, it finishes the 14-waypoint lap in 26 s, down from 36 s. I wrote the firmware for both boards, the audio detector, and the PC tools.',
+    poster: '/playground/agrozumo/poster.jpg',
+    video: '/playground/agrozumo/agrozumo-demo.mp4',
+    videoW: 960,
+    videoH: 720,
+    videoAlt: 'Demo video: on the left, the AgroZumo tractor drives its lap around the farm track. On the right, it hears a tone command and drives onto the gray gradient board.',
+    repo: 'https://github.com/pedroolib/AgroZumo-TE2004B.601',
+  },
+  {
+    title: 'EEG Filter Bank — MATLAB, DSP, FIR and IIR',
+    desc: 'Filters a real EEG recording from BCI Competition IV 2a. An IIR notch removes the 50 Hz mains hum and takes out only 2.9% of the signal, against 57.6% for a two-zero FIR notch. Two banks then split the five brain rhythms: FIR by windows, and IIR Butterworth designed by hand with the bilinear transform, with about 40 times fewer multiplications per sample.',
+    poster: '/playground/eegfilter/poster.jpg',
+    video: '/playground/eegfilter/eeg-demo.mp4',
+    videoW: 960,
+    videoH: 720,
+    videoAlt: 'Animation: four seconds of the conditioned EEG channel scroll past, with the delta, theta, alpha, beta and gamma rhythms that the filter bank separates shown below it',
+    report: '/playground/eegfilter/eeg-filter-bank-report.pdf',
+    // Shown under the stack line, styled like the Projects "Details" link. The card itself opens the English PDF.
+    docs: [
+      { label: 'Report (PDF)', href: '/playground/eegfilter/eeg-filter-bank-report.pdf', lang: 'en' },
+      { label: 'Versión en español', href: '/playground/eegfilter/eeg-filter-bank-report.es.pdf', lang: 'es' },
+    ],
+  },
   {
     title: 'Pip — Electron, Claude, Jev, Privacy',
     desc: 'A team prototype desktop assistant for autistic and other neurodivergent adults starting a new job. Select a vague work message, press a shortcut, and Pip turns it into small steps, each with its why. I owned the AI layer: the Claude and Jev calls and the scrubber that removes names before any AI call.',
@@ -303,9 +328,9 @@ const discs = [
     <div id="scroll-progress" aria-hidden="true"><div id="scroll-progress-fill"></div></div>
 
     <!-- Mobile mini nav -->
-    <nav aria-label="Sections" class="site-nav sticky top-0 z-40 flex items-center justify-between border-b border-line px-4 py-2 backdrop-blur md:hidden">
-      <span id="nav-name" class="text-micro text-fg" aria-hidden="true">Pedro Librado Uribe Reyes</span>
-      <div class="flex gap-4 text-micro">
+    <nav aria-label="Sections" class="site-nav sticky top-0 z-40 flex items-center justify-between gap-3 border-b border-line px-4 py-2 backdrop-blur md:hidden">
+      <span id="nav-name" class="min-w-0 truncate text-micro text-fg max-[359px]:hidden" aria-hidden="true">Pedro Librado Uribe Reyes</span>
+      <div class="flex flex-none gap-3 text-micro">
         <a class="-my-1 py-1 text-muted" href="#experience">Experience</a>
         <a class="-my-1 py-1 text-muted" href="#projects">Projects</a>
         {/* <a class="-my-1 py-1 text-muted" href="#about">About</a> */}
@@ -318,23 +343,23 @@ const discs = [
       <div class="mx-auto max-w-[1000px]">
         <div class="grid grid-cols-1 gap-8 md:grid-cols-[1fr_16rem] md:gap-12 lg:grid-cols-[1fr_20rem]">
           <div>
-            <h1 class="font-mono text-[28px] font-normal leading-[1.2] text-fg md:text-[32px]">Pedro Librado Uribe Reyes</h1>
-            <p class="mt-5 max-w-[60ch] text-[16px] leading-[1.75] text-muted md:text-[15px]">
-              I'm a Robotics and Digital Systems undergraduate at <span class="text-fg">Tecnológico de Monterrey</span>.
+            <h1 class="font-mono text-display font-normal leading-[1.2] text-fg md:text-display-lg">Pedro Librado Uribe Reyes</h1>
+            <p class="mt-5 max-w-[60ch] text-body leading-[1.75] text-muted md:text-body-sm">
+              I’m a Robotics and Digital Systems undergraduate at <span class="text-fg">Tecnológico de Monterrey</span>.
               I lead USV perception at <span class="text-fg">VantTec</span>, fusing camera and LiDAR on an autonomous boat.
               Before that, I was a research intern in a VLSI lab at <span class="text-fg">UC San Diego</span> and the captain and
               software lead of <span class="text-fg">Innobotics FRC 6694</span>. I also founded <span class="text-fg">Uribot</span>,
               an AI automation platform for small businesses.
             </p>
-            <p class="mt-4 max-w-[60ch] text-[16px] leading-[1.75] text-muted md:text-[15px]">
-              I'm looking for an <span class="text-fg">internship or research stay in robotics or AI hardware</span>.
+            <p class="mt-4 max-w-[60ch] text-body leading-[1.75] text-muted md:text-body-sm">
+              I’m looking for an <span class="text-fg">internship or research stay in robotics or AI hardware</span>.
               I graduate in June 2028 and live in Monterrey, Nuevo León, México.
               Before Tec, I earned the <span class="text-fg">IB Diploma</span> at CETYS Preparatoria in Mexicali.
             </p>
-            <p class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[16px] md:text-[15px]">
+            <p class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-body md:text-body-sm">
               <a class="py-1 text-muted underline decoration-1 underline-offset-4 hover:text-fg" href="mailto:libradouribe25@gmail.com">Email</a>
               <span aria-hidden="true" class="text-dim">·</span>
-              <a class="py-1 text-muted underline decoration-1 underline-offset-4 hover:text-fg" href="/Pedro_Uribe_Resume.pdf" target="_blank" rel="noopener">CV</a>
+              <a class="py-1 text-muted underline decoration-1 underline-offset-4 hover:text-fg" href="/Pedro_Uribe_Resume.pdf" target="_blank" rel="noopener">CV (PDF)</a>
               <span aria-hidden="true" class="text-dim">·</span>
               <a class="py-1 text-muted underline decoration-1 underline-offset-4 hover:text-fg" href="https://www.linkedin.com/in/pedro-librado/" target="_blank" rel="noopener">LinkedIn</a>
               <span aria-hidden="true" class="text-dim">·</span>
@@ -350,7 +375,7 @@ const discs = [
             />
             <Image
               src={introSkin}
-              alt="Pedro's Minecraft skin"
+              alt="Pedro’s Minecraft skin"
               loading="lazy"
               class="intro-skin absolute inset-0 h-full w-full border border-line bg-[#212328] object-cover"
               hidden
@@ -366,7 +391,7 @@ const discs = [
           </div>
         </div>
 
-        <h2 class="sr-only">Experience</h2>
+        <h2 class="sr-only">Education and experience</h2>
         <ul class="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
           {tiles.map((tile) => {
             const body = (
@@ -374,9 +399,9 @@ const discs = [
                 <span class="flex h-[5rem] w-full items-center justify-center rounded-[6px] p-2 lg:h-[4.25rem]" style={`background-color: ${logos[tile.name].bg}`}>
                   <Image src={logos[tile.name].src} alt="" loading="lazy" class="intro-img h-full w-full object-contain" />
                 </span>
-                <span class="mt-3 block text-[16px] leading-[1.3] text-fg lg:text-[14px]">{tile.name}{tile.id && <span aria-hidden="true" class="text-dim"> ▸</span>}</span>
-                <span class="mt-1 block text-[14px] leading-[1.4] text-dim lg:text-[13px]">{tile.role}</span>
-                <span class="tabular mt-1 block text-[14px] text-dim lg:text-[13px]">{tile.years}</span>
+                <span class="mt-3 block text-body leading-[1.3] text-fg lg:text-meta">{tile.name}{tile.id && <span aria-hidden="true" class="text-dim"> ▸</span>}</span>
+                <span class="mt-1 block text-meta leading-[1.4] text-dim lg:text-caption">{tile.role}</span>
+                <span class="tabular mt-1 block text-meta text-dim lg:text-caption">{tile.years}</span>
               </>
             );
             return (
@@ -439,23 +464,23 @@ const discs = [
         { id: 'experience', title: 'Experience', pad: 'pt-4' },
         { id: 'projects', title: 'Projects', pad: '' },
       ].map((sec) => (
-      <section id={sec.id} aria-labelledby={`${sec.id}-heading`} class:list={['scroll-mt-16 px-4 pb-20 md:px-6', sec.pad]}>
+      <section id={sec.id} aria-labelledby={`${sec.id}-heading`} class:list={['scroll-mt-4 px-4 pb-20 md:scroll-mt-16 md:px-6', sec.pad]}>
         <div class="mx-auto max-w-[1000px]">
-        <h2 id={`${sec.id}-heading`} class="text-[24px] font-normal leading-[1.2] text-fg lg:text-[26px]">{sec.title}</h2>
+        <h2 id={`${sec.id}-heading`} class="text-heading font-normal leading-[1.2] text-fg lg:text-heading-lg">{sec.title}</h2>
         <ul>
           {resumeIndex.filter((item) => item.section === sec.id).map((item) => {
             const text = (
               <span class="flex min-w-0 flex-col">
-                <span class="work-title text-[20px] leading-[1.3] lg:text-[22px]">{item.title}</span>
-                {item.sub && <span class="mt-1 text-[15px] leading-[1.4] text-dim lg:text-[16px]">{item.sub}</span>}
-                <span class="mt-3 max-w-[52ch] text-[15px] leading-[1.6] text-muted lg:text-[16px]">{item.proof}</span>
-                <span class="tabular mt-3 text-[14px] text-dim">{item.meta}</span>
-                <span class="row-link mt-4 self-start text-[14px] text-muted underline decoration-1 underline-offset-[3px]">Details</span>
+                <span class="work-title text-title leading-[1.3] lg:text-title-lg">{item.title}</span>
+                {item.sub && <span class="mt-1 text-body-sm leading-[1.4] text-dim lg:text-body">{item.sub}</span>}
+                <span class="mt-3 max-w-[52ch] text-body-sm leading-[1.6] text-muted lg:text-body">{item.proof}</span>
+                <span class="tabular mt-3 text-meta text-dim">{item.meta}</span>
+                <span class="row-link mt-4 self-start text-meta text-muted underline decoration-1 underline-offset-[3px]">Details</span>
               </span>
             );
             const rowClass = 'grid w-full grid-cols-1 items-center gap-4 text-left sm:grid-cols-[220px_1fr] sm:gap-8 lg:grid-cols-[280px_1fr] lg:gap-10';
             return (
-              <li id={item.slug} class="mt-12 scroll-mt-20 first:mt-6 sm:mt-10 lg:mt-14 lg:first:mt-8">
+              <li id={item.slug} class="mt-12 scroll-mt-8 first:mt-6 md:scroll-mt-20 sm:mt-10 lg:mt-14 lg:first:mt-8">
                 <article class="work-card">
                     <button type="button" class={`open-modal ${rowClass}`} data-modal={item.modal} aria-haspopup="dialog">
                       {item.video ? (
@@ -500,7 +525,7 @@ const discs = [
       {/* About hidden for now: remove this comment wrapper to show it again.
       <!-- About -->
       <div class="col-stack" data-col="about">
-        <h2 id="about-heading" class="col-heading text-[16px] font-normal text-dim">About</h2>
+        <h2 id="about-heading" class="col-heading text-body font-normal text-dim">About</h2>
         <div class="col-body">
       <section id="about" aria-labelledby="about-heading" class="about-sec scroll-mt-16 min-w-0">
 
@@ -557,11 +582,11 @@ const discs = [
           </button>
         </div>
 
-        <div class="about-texts mt-8 space-y-5 text-[13px] leading-[1.6]">
-          <p><strong class="font-bold text-fg">Background</strong> <span class="text-dim">—</span> <span class="text-muted">I grew up in Mexicali, Mexico, and I've been building things since I was a kid. Robotics competitions got me into engineering early, and they still shape how I work: build it, break it, fix it, and try again.</span></p>
+        <div class="about-texts mt-8 space-y-5 text-caption leading-[1.6]">
+          <p><strong class="font-bold text-fg">Background</strong> <span class="text-dim">—</span> <span class="text-muted">I grew up in Mexicali, Mexico, and I’ve been building things since I was a kid. Robotics competitions got me into engineering early, and they still shape how I work: build it, break it, fix it, and try again.</span></p>
           <p><strong class="font-bold text-fg">Focus</strong> <span class="text-dim">—</span> <span class="text-muted">I like designing systems where the hardware and software have to work for the people using them. I work across robotics, AI, embedded systems and software, and I care most about efficiency and about building things people can use every day.</span></p>
           <p><strong class="font-bold text-fg">Concerns</strong> <span class="text-dim">—</span> <span class="text-muted">Technology should make things simpler and more efficient. Extra complexity has a cost, so I only add it when it pays for itself. I also want what I build to get past the prototype stage and actually get used.</span></p>
-          <p><strong class="font-bold text-fg">Approach</strong> <span class="text-dim">—</span> <span class="text-muted">I'm a social person and I like working with people, which is probably why I keep ending up in leadership roles. I like bringing a team together, hearing out different ideas, helping people grow, and building a group where we push each other. I enjoy building good things, and I enjoy it more when I build them with good people.</span></p>
+          <p><strong class="font-bold text-fg">Approach</strong> <span class="text-dim">—</span> <span class="text-muted">I’m a social person and I like working with people, which is probably why I keep ending up in leadership roles. I like bringing a team together, hearing out different ideas, helping people grow, and building a group where we push each other. I enjoy building good things, and I enjoy it more when I build them with good people.</span></p>
         </div>
         </div>
 
@@ -596,10 +621,10 @@ const discs = [
           </button>
         </div>
 
-        <div class="about-texts mt-8 space-y-5 text-[13px] leading-[1.6]">
+        <div class="about-texts mt-8 space-y-5 text-caption leading-[1.6]">
           <h3 class="font-bold text-fg">About Me</h3>
-          <p class="text-muted">Outside of building things, I'm with friends, playing flag football, or watching Barça, the Chiefs or the Dodgers. There's almost always reggaeton on, usually Rauw Alejandro.</p>
-          <p class="text-muted">I've played Minecraft since version 1.7, and that's where the look of this website comes from.</p>
+          <p class="text-muted">Outside of building things, I’m with friends, playing flag football, or watching Barça, the Chiefs or the Dodgers. There’s almost always reggaeton on, usually Rauw Alejandro.</p>
+          <p class="text-muted">I’ve played Minecraft since version 1.7, and that’s where the look of this website comes from.</p>
         </div>
         </div>
       </section>
@@ -610,24 +635,27 @@ const discs = [
 
       <!-- Playground -->
       <div class="col-stack mx-auto max-w-[1000px]" data-col="playground">
-        <h2 id="playground-heading" class="col-heading text-[24px] font-normal leading-[1.2] text-fg lg:text-[26px]">Playground</h2>
+        <h2 id="playground-heading" class="col-heading text-heading font-normal leading-[1.2] text-fg lg:text-heading-lg">Playground</h2>
         <div class="col-body">
-      <section id="playground" aria-labelledby="playground-heading" class="playground-sec min-w-0 scroll-mt-[7.5rem] lg:scroll-mt-[8.5rem]">
+      <section id="playground" aria-labelledby="playground-heading" class="playground-sec min-w-0 scroll-mt-[4.5rem] md:scroll-mt-[7.5rem] lg:scroll-mt-[8.5rem]">
+        <!-- The script collapses this list to the newest cards with a fade, so Awards stays in reach. Without JS every card shows. -->
+        <div id="playground-cards" class="pg-cards">
         <div class="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2">
           {playground.map((item) => {
-            const Card = item.repo ? 'a' : 'div';
-            const cardLink = item.repo
-              ? {
-                  href: item.repo,
-                  target: '_blank',
-                  rel: 'noopener noreferrer',
-                  'aria-label': `${item.title} — opens repository on GitHub`,
-                }
+            // A card links to its GitHub repo, or else to its report PDF. The hover badge names the target.
+            const link = item.repo
+              ? { href: item.repo, badge: '↗ Repo', hint: 'opens repository on GitHub' }
+              : item.report
+                ? { href: item.report, badge: '↗ Report', hint: 'opens the PDF report' }
+                : null;
+            const Card = link ? 'a' : 'div';
+            const cardLink = link
+              ? { href: link.href, target: '_blank', rel: 'noopener noreferrer' }
               : {};
             return (
-              <article id={item.slug} class="work-card scroll-mt-20">
+              <article id={item.slug} class="work-card scroll-mt-8 md:scroll-mt-20">
                 <Card class="block" {...cardLink}>
-                  {item.video || item.repo ? (
+                  {item.video || link ? (
                     <div class="about-photo relative aspect-[4/3] w-full border border-line">
                       <div class="about-photo-img absolute inset-0">
                         {item.video && (
@@ -666,8 +694,8 @@ const discs = [
                           <span aria-hidden="true" class="about-next-float">Next &gt;</span>
                         </button>
                       )}
-                      {item.repo && (
-                        <span aria-hidden="true" class="repo-float">↗ Repo</span>
+                      {link && (
+                        <span aria-hidden="true" class="repo-float">{link.badge}</span>
                       )}
                     </div>
                   ) : item.img ? (
@@ -681,13 +709,38 @@ const discs = [
                       decoding="async"
                     />
                   ) : null}
-                  <p class="work-title mt-3 text-[18px] leading-[1.3] lg:text-[20px]">{item.title.split(' — ')[0]}</p>
-                  {item.title.includes(' — ') && <p class="mt-1 text-[14px] text-dim">{item.title.split(' — ').slice(1).join(' — ')}</p>}
-                  <p class="mt-2 text-[15px] leading-[1.6] text-muted">{item.desc}</p>
+                  <p class="work-title mt-3 text-title-sm leading-[1.3] lg:text-title">{item.title.split(' — ')[0]}{link && <span class="sr-only"> ({link.hint})</span>}</p>
+                  {item.title.includes(' — ') && <p class="mt-1 text-meta text-dim">{item.title.split(' — ').slice(1).join(' — ')}</p>}
+                  {!item.docs && <p class="mt-2 text-body-sm leading-[1.6] text-muted">{item.desc}</p>}
                 </Card>
+                {/* Links cannot sit inside the card link, so a card with documents closes its link after the stack line. */}
+                {item.docs && (
+                  <>
+                    <p class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-meta">
+                      {item.docs.map((doc, i) => (
+                        <>
+                          {i > 0 && <span aria-hidden="true" class="text-dim">·</span>}
+                          <a
+                            class="row-link text-muted underline decoration-1 underline-offset-[3px] hover:text-fg"
+                            href={doc.href}
+                            hreflang={doc.lang}
+                            lang={doc.lang}
+                            target="_blank"
+                            rel="noopener"
+                          >{doc.label}</a>
+                        </>
+                      ))}
+                    </p>
+                    <p class="mt-2 text-body-sm leading-[1.6] text-muted">{item.desc}</p>
+                  </>
+                )}
               </article>
             );
           })}
+        </div>
+        </div>
+        <div class="pg-more mt-8 flex justify-center" hidden>
+          <button type="button" class="pg-more-btn mc-button" aria-controls="playground-cards" aria-expanded="false">See more <span aria-hidden="true">↓</span></button>
         </div>
       </section>
         </div>
@@ -698,9 +751,9 @@ const discs = [
         { id: 'awards', title: 'Awards and Talks', items: awards, pad: 'pt-10' },
         { id: 'volunteering', title: 'Volunteering', items: volunteering, pad: '' },
       ].map((sec) => (
-      <section id={sec.id} aria-labelledby={`${sec.id}-heading`} class:list={['scroll-mt-16 px-4 pb-20 md:px-6', sec.pad]}>
+      <section id={sec.id} aria-labelledby={`${sec.id}-heading`} class:list={['scroll-mt-4 px-4 pb-20 md:scroll-mt-16 md:px-6', sec.pad]}>
         <div class="mx-auto max-w-[1000px]">
-        <h2 id={`${sec.id}-heading`} class="text-[24px] font-normal leading-[1.2] text-fg lg:text-[26px]">{sec.title}</h2>
+        <h2 id={`${sec.id}-heading`} class="text-heading font-normal leading-[1.2] text-fg lg:text-heading-lg">{sec.title}</h2>
         <ul class="mt-6 grid gap-3 md:grid-cols-2 md:gap-4 lg:mt-8">
           {sec.items.map((a) => (
             <li class:list={['mc-toast', `mc-toast--${a.tier}`]}>
@@ -710,9 +763,9 @@ const discs = [
               <div class="min-w-0">
                 <div class="flex items-baseline justify-between gap-3">
                   <p class="mc-toast-result">{a.result}</p>
-                  <span class="tabular flex-none text-[13px] text-dim md:text-[14px]">{a.year}</span>
+                  <span class="tabular flex-none text-caption text-dim md:text-meta">{a.year}</span>
                 </div>
-                <p class="mt-1 text-[15px] leading-[1.5] text-fg">{a.what}</p>
+                <p class="mt-1 text-body-sm leading-[1.5] text-fg">{a.what}</p>
               </div>
             </li>
           ))}
@@ -722,9 +775,9 @@ const discs = [
       ))}
 
       <!-- Skills: same groups as the resume -->
-      <section id="skills" aria-labelledby="skills-heading" class="scroll-mt-16 px-4 pb-20 md:px-6">
+      <section id="skills" aria-labelledby="skills-heading" class="scroll-mt-4 px-4 pb-20 md:scroll-mt-16 md:px-6">
         <div class="mx-auto max-w-[1000px]">
-        <h2 id="skills-heading" class="text-[24px] font-normal leading-[1.2] text-fg lg:text-[26px]">Skills</h2>
+        <h2 id="skills-heading" class="text-heading font-normal leading-[1.2] text-fg lg:text-heading-lg">Skills</h2>
         <ul class="mt-6 grid gap-3 md:grid-cols-2 md:gap-4 lg:mt-8">
           {skills.map((s) => (
             <li class="mc-toast mc-toast--skill">
@@ -750,7 +803,7 @@ const discs = [
 
     <!-- Bottom padding keeps the fixed theme button off the text. -->
     <footer class="px-4 pb-24 pt-6 md:px-6">
-      <p class="mx-auto max-w-[1000px] text-[14px] text-dim">
+      <p class="mx-auto max-w-[1000px] text-meta text-dim">
         <span class="whitespace-nowrap">Pedro Librado Uribe Reyes © {buildDate.getFullYear()}</span>
         <span class="whitespace-nowrap">| Last updated {buildDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</span>
       </p>
@@ -771,12 +824,12 @@ const discs = [
         <div class="mc-well mx-3 mb-3 min-h-0 flex-1 overflow-y-auto md:mx-5 md:mb-5">
         <article class="mx-auto max-w-[46rem] px-5 pb-24 pt-10 md:px-10 md:pt-14">
           <header class="case-head">
-            <p class="tabular text-[14px] text-dim">{entry?.meta ?? fullYears(item.year)}</p>
-            <h2 id={`${item.id}-modal-title`} class="mt-3 text-[26px] font-normal leading-[1.15] text-fg md:text-[32px]">{caseName}</h2>
-            {caseRest.length > 0 && <p class="mt-3 text-[16px] leading-[1.5] text-muted md:text-[18px]">{caseRest.join(' — ')}</p>}
+            <p class="tabular text-meta text-dim">{entry?.meta ?? fullYears(item.year)}</p>
+            <h2 id={`${item.id}-modal-title`} class="mt-3 text-heading-lg font-normal leading-[1.15] text-fg md:text-display-lg">{caseName}</h2>
+            {caseRest.length > 0 && <p class="mt-3 text-body leading-[1.5] text-muted md:text-title-sm">{caseRest.join(' — ')}</p>}
             <ul class="mt-6 flex flex-wrap gap-2" aria-label="Stack">
               {item.stack.split(', ').map((tool) => (
-                <li class="border border-line px-2 py-1 text-[13px] leading-none text-dim">{tool}</li>
+                <li class="border border-line px-2 py-1 text-caption leading-none text-dim">{tool}</li>
               ))}
             </ul>
           </header>
@@ -816,7 +869,7 @@ const discs = [
                   loading="lazy"
                   decoding="async"
                 />
-                <figcaption class="text-dim">Quote first, booking second. The exact prices come straight from the shop's price list. Personal details removed.</figcaption>
+                <figcaption class="text-dim">Quote first, booking second. The exact prices come straight from the shop’s price list. Personal details removed.</figcaption>
               </figure>
 
               <section>
@@ -827,7 +880,7 @@ const discs = [
 
               <section>
                 <h3 class="font-bold text-fg">Separate configuration for each business</h3>
-                <p class="text-muted">Uribot keeps each tenant's system prompt, services, prices, schedules, enabled tools, and conversations separate. Each business turns tools on or off and gives every tool its own configuration. One platform runs all these customer workflows, so no business needs its own bot and backend.</p>
+                <p class="text-muted">Uribot keeps each tenant’s system prompt, services, prices, schedules, enabled tools, and conversations separate. Each business turns tools on or off and gives every tool its own configuration. One platform runs all these customer workflows, so no business needs its own bot and backend.</p>
               </section>
 
               <figure>
@@ -1064,7 +1117,7 @@ const discs = [
               <section>
                 <h3 class="font-bold text-fg">How the classifier works</h3>
                 <p class="text-muted">I kept the notebook pipeline small enough to reason about in hardware. It loads the PNGs for each shape class and resizes them to 16×16 with OpenCV. Then it converts them to grayscale and flattens each one to a 256-value vector. Training is one-vs-all. You pick a <code>target_shape</code> (circle, square, triangle, or star), set its labels to 1 and all others to 0, and fit <code>SVC(kernel='linear')</code> from scikit-learn.</p>
-                <p class="text-muted">Inference is one decision: <code>dot(w, pixels) + b &gt; 0</code>. A webcam frame goes through the same resize, and a threshold at 100 turns it into a black-and-white image. The same dot product then gives the answer: "This image is a square :)" or not.</p>
+                <p class="text-muted">Inference is one decision: <code>dot(w, pixels) + b &gt; 0</code>. A webcam frame goes through the same resize, and a threshold at 100 turns it into a black-and-white image. The same dot product then gives the answer: “This image is a square :)” or not.</p>
               </section>
 
               <section>
@@ -1267,7 +1320,7 @@ const discs = [
                   preload="none"
                   aria-label="VisionSystemX demo: Velodyne point clouds, the hallway calibration with a planar board, the solvePnP result, and the field test on the lake where a YOLO box around a red buoy reads round 4.3 m"
                 ></video>
-                <figcaption>Live on the boat's NVIDIA Jetson at Presa de La Boca. For this buoy the node reads 4.3 m, and the tape measure reads 4.26 m.</figcaption>
+                <figcaption>Live on the boat’s NVIDIA Jetson at Presa de La Boca. For this buoy the node reads 4.3 m, and the tape measure reads 4.26 m.</figcaption>
               </figure>
 
               <section>
@@ -1284,7 +1337,7 @@ const discs = [
               <section>
                 <h3 class="font-bold text-fg">Calibrating a sparse LiDAR to the camera</h3>
                 <p class="text-muted">The distances are only right if the software knows exactly where the LiDAR sits relative to the camera. I spent a night walking a dark hallway with a 70 × 61 cm MDF board. My first try was to click the board center in the point cloud by hand, and that gave 13 px of error. The VLP-16 has only 16 rings, so most clicks land between them.</p>
-                <p class="text-muted">So I wrote my own tool. It fits a plane and the board rectangle to the ends of every ring that hits the board, and it ignores my torso. With 17 point pairs, solvePnP gave a mean reprojection error of 1.5 px. The LiDAR position came out within about 2 cm of the tape measure. The webcam autofocus alone moved the focal length by 2%, so I locked the focus and recalibrated. Then I wrote the team's calibration guide.</p>
+                <p class="text-muted">So I wrote my own tool. It fits a plane and the board rectangle to the ends of every ring that hits the board, and it ignores my torso. With 17 point pairs, solvePnP gave a mean reprojection error of 1.5 px. The LiDAR position came out within about 2 cm of the tape measure. The webcam autofocus alone moved the focal length by 2%, so I locked the focus and recalibrated. Then I wrote the team’s calibration guide.</p>
               </section>
 
               <figure>
@@ -1320,7 +1373,7 @@ const discs = [
 
               <section>
                 <h3 class="font-bold text-fg">Results</h3>
-                <p class="text-muted">Live on the boat's Jetson at Presa de La Boca, the node measured a buoy at 4.3 m, and the tape measure read 4.26 m. In simulation it placed a buoy at about 6.2 m against a ground truth of roughly 7 m, and it rejected a mirrored false box. On recorded boat data it measured real dock structures at 2 to 5 m and distant markers at 15 to 17 m. I am bringing this stack to RoboBoat 2027.</p>
+                <p class="text-muted">Live on the boat’s Jetson at Presa de La Boca, the node measured a buoy at 4.3 m, and the tape measure read 4.26 m. In simulation it placed a buoy at about 6.2 m against a ground truth of roughly 7 m, and it rejected a mirrored false box. On recorded boat data it measured real dock structures at 2 to 5 m and distant markers at 15 to 17 m. I am bringing this stack to RoboBoat 2027.</p>
               </section>
 
               <figure>
@@ -1383,7 +1436,6 @@ const discs = [
       id="theme-toggle"
       type="button"
       class="lamp-btn"
-      aria-pressed="false"
       aria-label="Switch to light mode"
       title="Toggle light / dark mode"
     >
@@ -1416,7 +1468,7 @@ const discs = [
     </div>
 
     <script>
-      import { syncDemoVideoPlayback } from '../scripts/demo-video-playback.js';
+      import { syncDemoVideoPlayback, watchCardActivity } from '../scripts/demo-video-playback.js';
       import Lenis from 'lenis';
 
       const toggle = document.getElementById('contact-toggle');
@@ -1519,7 +1571,7 @@ const discs = [
             if (k === i) img.removeAttribute('hidden');
             else img.setAttribute('hidden', '');
           });
-          zone?.querySelectorAll('video').forEach((v) => syncDemoVideoPlayback(v, v.dataset.onScreen === '1'));
+          zone?.querySelectorAll('video').forEach((v) => syncDemoVideoPlayback(v, v.dataset.active === '1'));
           if (cap) {
             const text = slides[i]?.getAttribute('alt') || '';
             cap.textContent = `${String(i + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')} — ${text}`;
@@ -1537,7 +1589,8 @@ const discs = [
         }
       });
       // Animated dialogs: slide up on open, slide back down on close.
-      const DIALOG_ANIM_MS = 250;
+      // Matches the dialog-out animation in styles.css.
+      const DIALOG_CLOSE_MS = 150;
       function openDialog(dlg) {
         dlg.classList.remove('closing');
         delete dlg.dataset.closing;
@@ -1558,7 +1611,7 @@ const discs = [
           dlg.classList.remove('closing');
           delete dlg.dataset.closing;
           if (dlg.open) dlg.close();
-        }, REDUCED_MOTION ? 0 : DIALOG_ANIM_MS);
+        }, REDUCED_MOTION ? 0 : DIALOG_CLOSE_MS);
       }
       document.querySelectorAll('.close-modal').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -1595,6 +1648,107 @@ const discs = [
       }
       openFromHash();
       window.addEventListener('hashchange', openFromHash);
+
+      // Playground: show the newest cards (4 in two columns, 3 in one) plus a
+      // faded peek of the next row, and a See more button for the rest.
+      const pgCards = document.getElementById('playground-cards');
+      const pgMore = document.querySelector('.pg-more');
+      const pgBtn = pgMore?.querySelector('.pg-more-btn');
+      if (pgCards && pgMore && pgBtn) {
+        const cards = [...pgCards.querySelectorAll('.work-card')];
+        const twoCols = window.matchMedia('(min-width: 768px)');
+        const PEEK = 180; // px of the first hidden row that shows under the fade
+        let open = false;
+
+        const cutHeight = () => {
+          const next = cards[twoCols.matches ? 4 : 3];
+          return next ? next.getBoundingClientRect().top - pgCards.getBoundingClientRect().top + PEEK : null;
+        };
+        const setButton = () => {
+          pgBtn.innerHTML = open ? 'See less <span aria-hidden="true">↑</span>' : 'See more <span aria-hidden="true">↓</span>';
+          pgBtn.setAttribute('aria-expanded', String(open));
+        };
+        const measure = () => {
+          if (open) return;
+          const h = cutHeight();
+          pgMore.hidden = h === null;
+          if (h === null) {
+            pgCards.classList.remove('is-collapsed');
+            return;
+          }
+          pgCards.style.setProperty('--pg-h', `${h}px`);
+          pgCards.classList.add('is-collapsed');
+        };
+        const afterTransition = (fn) => {
+          let done = false;
+          const finish = () => {
+            if (done) return;
+            done = true;
+            pgCards.classList.remove('is-animating', 'is-opening');
+            fn();
+          };
+          pgCards.addEventListener('transitionend', finish, { once: true });
+          setTimeout(finish, REDUCED_MOTION ? 0 : 700);
+        };
+        const expand = (animate = true) => {
+          if (open) return;
+          open = true;
+          setButton();
+          if (!animate) {
+            pgCards.classList.remove('is-collapsed');
+            return;
+          }
+          pgCards.classList.add('is-animating', 'is-opening');
+          pgCards.style.setProperty('--pg-h', `${pgCards.scrollHeight}px`);
+          afterTransition(() => pgCards.classList.remove('is-collapsed'));
+        };
+        const collapse = () => {
+          if (!open) return;
+          const h = cutHeight();
+          if (h === null) return;
+          open = false;
+          setButton();
+          // Start from the full height so max-height can animate down.
+          pgCards.style.setProperty('--pg-h', `${pgCards.scrollHeight}px`);
+          pgCards.classList.add('is-collapsed');
+          void pgCards.offsetHeight;
+          pgCards.classList.add('is-animating');
+          pgCards.style.setProperty('--pg-h', `${h}px`);
+          afterTransition(() => {});
+          document.getElementById('playground-heading')?.scrollIntoView({ block: 'start', behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
+        };
+
+        measure();
+        setButton();
+        pgBtn.addEventListener('click', () => (open ? collapse() : expand()));
+
+        let measureFrame = 0;
+        const remeasure = () => {
+          cancelAnimationFrame(measureFrame);
+          measureFrame = requestAnimationFrame(measure);
+        };
+        window.addEventListener('resize', remeasure);
+        window.addEventListener('load', remeasure);
+        document.fonts?.ready.then(remeasure);
+
+        // Keyboard users who tab into a hidden card get the whole list.
+        pgCards.addEventListener('focusin', (e) => {
+          if (open || !(e.target instanceof HTMLElement)) return;
+          const bottom = pgCards.getBoundingClientRect().top + (cutHeight() ?? 0) - PEEK;
+          if (e.target.getBoundingClientRect().top >= bottom) expand(false);
+        });
+
+        // The resume PDF links to pedrolib.dev/#smart-tractor, which can sit below the cut.
+        const showHashedCard = () => {
+          const id = location.hash.length > 1 ? decodeURIComponent(location.hash.slice(1)) : '';
+          const card = id ? document.getElementById(id) : null;
+          if (!card || !pgCards.contains(card) || open) return;
+          expand(false);
+          card.scrollIntoView({ block: 'start' });
+        };
+        showHashedCard();
+        window.addEventListener('hashchange', showHashedCard);
+      }
 
       // No sticky focus rings anywhere for mouse users (real clicks have
       // detail > 0; keyboard clicks have detail === 0 and keep their ring).
@@ -1738,7 +1892,6 @@ const discs = [
         } catch {
           /* private mode — theme just won't persist */
         }
-        themeBtn?.setAttribute('aria-pressed', String(light));
         themeBtn?.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
       }
       themeBtn?.addEventListener('click', () => {
@@ -1788,34 +1941,32 @@ const discs = [
         });
       }
 
-      // Card videos play on their own while they are on screen and pause
-      // when they scroll away, so off-screen videos cost nothing.
-      // Reduced-motion users keep the still poster.
-      if (!REDUCED_MOTION && 'IntersectionObserver' in window) {
-        const videoObserver = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            const v = entry.target;
-            if (!(v instanceof HTMLVideoElement)) return;
-            v.dataset.onScreen = entry.isIntersecting ? '1' : '0';
-            syncDemoVideoPlayback(v, entry.isIntersecting);
+      // Card videos show their poster and play only while the card is hovered
+      // or keyboard-focused, so nothing moves unless the reader asks for it
+      // (WCAG 2.2.2). Reduced-motion users keep the still poster.
+      if (!REDUCED_MOTION) {
+        document.querySelectorAll('.work-card').forEach((card) => {
+          const videos = Array.from(card.querySelectorAll('video'));
+          if (!videos.length) return;
+          watchCardActivity(card, (active) => {
+            videos.forEach((v) => {
+              v.dataset.active = active ? '1' : '0';
+              syncDemoVideoPlayback(v, active);
+            });
           });
-        }, { rootMargin: '100px 0px' });
-        document.querySelectorAll('.work-card video').forEach((v) => videoObserver.observe(v));
+        });
       }
 
-      // Scroll reveal: images and paragraphs fade up when seen, fade back
-      // after scrolling ~one card past them, so seeing them again replays
-      // the same slow animation. Skipped for reduced-motion users.
-      // Two observers give real hysteresis: entry fires on the normal
-      // viewport line, exit fires only ~one card beyond the viewport.
-      // (A single observer can't do this — it only fires at the crossing
-      // moment when distance is ~0, so a distance check there never passes.)
+      // Scroll reveal: images and paragraphs fade up the first time they are
+      // seen, then stay. Skipped for reduced-motion users.
       const revealSupported = !REDUCED_MOTION && 'IntersectionObserver' in window;
       const revealEnterObserver = revealSupported
         ? new IntersectionObserver(
             (entries) => {
               entries.forEach((entry) => {
-                if (entry.isIntersecting) entry.target.classList.add('in');
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('in');
+                revealEnterObserver?.unobserve(entry.target);
               });
             },
               // threshold 0 so small titles and tall About paragraphs trigger
@@ -1827,20 +1978,8 @@ const discs = [
               { rootMargin: '0px 0px 0px 0px', threshold: 0 }
           )
         : null;
-      const revealExitObserver = revealSupported
-        ? new IntersectionObserver(
-            (entries) => {
-              entries.forEach((entry) => {
-                if (!entry.isIntersecting) entry.target.classList.remove('in');
-              });
-            },
-            // Expanded root: stays intersecting until ~350px (~one card)
-            // past the viewport edge, then hides so a return visit replays.
-            { rootMargin: '350px 0px 350px 0px', threshold: 0 }
-          )
-        : null;
       function watchReveals(root) {
-        if (!revealEnterObserver || !revealExitObserver) return;
+        if (!revealEnterObserver) return;
         const els = Array.from(
           (root || document).querySelectorAll(
             '.work-card .work-thumb, .work-card .about-photo, .work-card p, .about-photo, .about-texts p, .about-texts h3'
@@ -1856,10 +1995,7 @@ const discs = [
         // same frame and skip the slow transition (fast flash).
         els.forEach((el) => el.classList.add('reveal'));
         if (els.length) void document.body.offsetHeight;
-        els.forEach((el) => {
-          revealEnterObserver.observe(el);
-          revealExitObserver.observe(el);
-        });
+        els.forEach((el) => revealEnterObserver.observe(el));
       }
       watchReveals(document);
 

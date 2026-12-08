@@ -60,35 +60,6 @@
   --dim-brightness: 0.92;
 }
 
-/* Light theme: same utilities, inverted tones */
-[data-theme="light"] .text-fg {
-  color: var(--fg);
-}
-
-[data-theme="light"] .text-muted {
-  color: var(--muted);
-}
-
-[data-theme="light"] .text-dim {
-  color: var(--dim);
-}
-
-[data-theme="light"] .bg-ink {
-  background-color: var(--ink);
-}
-
-[data-theme="light"] .bg-paper {
-  background-color: var(--paper);
-}
-
-[data-theme="light"] .border-line {
-  border-color: var(--line);
-}
-
-[data-theme="light"] .fill-dim {
-  fill: var(--dim);
-}
-
 [data-theme="light"] :focus-visible {
   outline-color: #000;
 }
@@ -159,15 +130,22 @@
   cursor: pointer;
 }
 
-/* On phones, leave room at the end so the fixed lamp never hides the last lines. */
+/* On phones, leave room at the end so the fixed lamp never hides the last lines,
+   and keep focused elements below the sticky section nav. */
 @media (max-width: 767px) {
   body {
     padding-bottom: calc(44px + 2rem);
   }
+
+  html {
+    scroll-padding-top: 3rem;
+  }
 }
 
-.lamp-btn:hover {
-  filter: brightness(1.25);
+@media (hover: hover) {
+  .lamp-btn:hover {
+    filter: brightness(1.25);
+  }
 }
 
 .lamp-btn .lamp {
@@ -196,26 +174,17 @@ html.lenis-smooth {
 
 html {
   scroll-behavior: smooth;
+  /* The fixed theme lamp (44px + 1rem inset) must never cover a focused link. */
+  scroll-padding-bottom: 4.5rem;
   /* NOTE: no `scrollbar-width` here on purpose — in Chromium it switches to
      native thin rendering and IGNORES the ::-webkit-scrollbar rules below.
      Firefox simply falls back to its default scrollbar. */
 }
 
-/* Scrollbar HIDDEN for now (page still scrolls normally).
-   To restore the iron-block scrollbar: delete the two rules below and
-   uncomment the block after them. */
-html {
-  scrollbar-width: none;
-}
-
-::-webkit-scrollbar {
-  display: none;
-}
-
-/* Minecraft iron-block scrollbar — DISABLED for now (see above to restore).
+/* Minecraft iron-block scrollbar.
    (Chromium/Safari/Edge; Firefox gets its default. NOTE: do NOT combine
    `scrollbar-width` on html with these rules — in Chromium it switches to
-   native thin rendering and IGNORES them.)
+   native thin rendering and IGNORES them.) */
 ::-webkit-scrollbar {
   width: 20px;
 }
@@ -236,7 +205,6 @@ html {
 ::-webkit-scrollbar-thumb:hover {
   filter: brightness(1.2);
 }
-*/
 
 main,
 .site-intro {
@@ -249,9 +217,16 @@ main,
 }
 
 /* Header tiles that open a case study underline their name on hover. */
-button.intro-tile:is(:hover, :focus-visible) > span:nth-child(2) {
+button.intro-tile:focus-visible > span:nth-child(2) {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+@media (hover: hover) {
+  button.intro-tile:hover > span:nth-child(2) {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
 }
 
 body {
@@ -259,7 +234,7 @@ body {
   font-family: "Monocraft", ui-monospace, SFMono-Regular, Menlo, monospace;
   background-color: #000;
   image-rendering: pixelated;
-  font-size: 12px;
+  font-size: 0.75rem;
   line-height: 1.6;
   overflow-x: clip;
 }
@@ -324,7 +299,7 @@ button {
 .work-card img:not(.slide-img),
 .work-thumb {
   filter: blur(var(--column-blur, 0.5px)) brightness(var(--column-brightness, var(--dim-brightness)));
-  transition: filter 1200ms ease;
+  transition: filter 150ms ease-out;
 }
 
 /* Scroll reveal: cards, photos and individual paragraphs fade up on entry.
@@ -333,10 +308,10 @@ button {
 @media (prefers-reduced-motion: no-preference) {
   .reveal {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(12px);
     transition:
-      opacity 1200ms ease,
-      transform 1200ms ease;
+      opacity 300ms ease-out,
+      transform 300ms ease-out;
   }
   .reveal.in {
     opacity: 1;
@@ -347,30 +322,30 @@ button {
 /* Every visual in a column shares the same dim/active state. */
 .about-photo {
   filter: brightness(var(--column-brightness, var(--dim-brightness)));
-  transition: filter 1200ms ease;
+  transition: filter 150ms ease-out;
 }
 
 .about-texts {
   filter: brightness(var(--column-brightness, var(--dim-brightness)));
-  transition: filter 1200ms ease;
+  transition: filter 150ms ease-out;
 }
 
 /* Work/Playground titles stay subdued until their column is active. */
 .work-card .work-title {
   color: var(--dim);
-  transition: color 1200ms ease;
+  transition: color 150ms ease-out;
 }
 
 /* All card letters transition together with their column. */
 .work-card .text-dim,
 .work-card .text-muted {
-  transition: color 1200ms ease;
+  transition: color 150ms ease-out;
 }
 
 /* About photos are slightly soft until their column is active. */
 .about-photo .about-photo-img {
   filter: blur(var(--column-blur, 0.5px));
-  transition: filter 1200ms ease;
+  transition: filter 150ms ease-out;
 }
 
 /* Hovering or focusing one item brightens every visual in that column. */
@@ -423,7 +398,7 @@ button {
 
 /* Cards, images, labels, and section titles light up as one column. */
 .col-stack h2 {
-  transition: color 1200ms ease;
+  transition: color 150ms ease-out;
 }
 
 .col-stack:has(.work-card:hover, .about-photo:hover, .about-texts:hover) .work-title,
@@ -449,10 +424,10 @@ button {
   .about-texts p.reveal,
   .about-texts h3.reveal {
     transition:
-      opacity 1200ms ease,
-      transform 1200ms ease,
-      filter 1200ms ease,
-      color 1200ms ease;
+      opacity 300ms ease-out,
+      transform 300ms ease-out,
+      filter 150ms ease-out,
+      color 150ms ease-out;
   }
 }
 
@@ -511,10 +486,6 @@ button {
   min-width: 0;
 }
 
-dialog {
-  overscroll-behavior: contain;
-}
-
 /* The `flex` utility would otherwise keep closed dialogs rendered in the page. */
 dialog:not([open]) {
   display: none;
@@ -522,15 +493,16 @@ dialog:not([open]) {
 
 /* Case-study panels: slide in from the right, back out on close */
 dialog[open] {
-  animation: dialog-in 250ms ease;
+  animation: dialog-in 250ms ease-out;
 }
 
 dialog[open]::backdrop {
-  animation: backdrop-in 250ms ease;
+  animation: backdrop-in 250ms ease-out;
 }
 
+/* Keep in step with DIALOG_CLOSE_MS in index.astro. */
 dialog.closing {
-  animation: dialog-out 250ms ease;
+  animation: dialog-out 150ms ease-out;
 }
 
 @keyframes dialog-in {
@@ -613,7 +585,7 @@ h2 {
   color: #000;
   border-radius: 9999px;
   padding: 0.25rem 1rem;
-  font-size: 12px;
+  font-size: 0.75rem;
   line-height: 1.5;
   white-space: nowrap;
   pointer-events: none;
@@ -695,9 +667,14 @@ h2 {
   transition: filter 200ms ease;
 }
 
-.disc-btn:hover img,
 .disc-btn:focus-visible img {
   filter: brightness(1.3);
+}
+
+@media (hover: hover) {
+  .disc-btn:hover img {
+    filter: brightness(1.3);
+  }
 }
 
 .disc-btn[aria-pressed="true"] img {
@@ -739,7 +716,7 @@ h2 {
     inset 2px 2px 0 rgba(255, 255, 255, 0.22),
     inset -2px -2px 0 rgba(0, 0, 0, 0.55);
   color: #e8e8e8;
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 
 .mc-pill[hidden] {
@@ -764,8 +741,10 @@ h2 {
   cursor: pointer;
 }
 
-.mc-stop:hover {
-  background: #8a8a8a;
+@media (hover: hover) {
+  .mc-stop:hover {
+    background: #8a8a8a;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -798,7 +777,7 @@ h2 {
 
 .case-body {
   counter-reset: case-sec case-fig;
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.75;
   color: var(--muted);
 }
@@ -824,14 +803,14 @@ h2 {
 .case-body > section:first-child > p:first-child {
   margin-bottom: 0.75rem;
   color: var(--dim);
-  font-size: 13px;
+  font-size: 0.8125rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .case-body > section:first-child > p:first-child + p {
   color: var(--fg);
-  font-size: 17px;
+  font-size: 1.0625rem;
   line-height: 1.7;
 }
 
@@ -839,7 +818,7 @@ h2 {
   counter-increment: case-sec;
   margin-bottom: 0.75rem;
   color: var(--fg);
-  font-size: 19px;
+  font-size: 1.1875rem;
   font-weight: 400;
   line-height: 1.3;
 }
@@ -849,7 +828,7 @@ h2 {
   display: block;
   margin-bottom: 0.25rem;
   color: var(--dim);
-  font-size: 13px;
+  font-size: 0.8125rem;
   letter-spacing: 0.08em;
 }
 
@@ -868,8 +847,10 @@ h2 {
   text-underline-offset: 4px;
 }
 
-.case-body a:hover {
-  color: var(--muted);
+@media (hover: hover) {
+  .case-body a:hover {
+    color: var(--muted);
+  }
 }
 
 /* Figures fill the column, but a tall photo shrinks evenly to fit 75% of
@@ -887,7 +868,7 @@ h2 {
 .case-body figcaption {
   margin-top: 0.75rem;
   color: var(--dim);
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.6;
 }
 
@@ -903,7 +884,7 @@ h2 {
   padding-top: 1rem;
   border-top: 1px solid var(--line, #222);
   color: var(--dim);
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .case-body .case-meta span {
@@ -912,7 +893,7 @@ h2 {
 
 /* Closing links row. */
 .case-body > p:last-child {
-  font-size: 16px;
+  font-size: 1rem;
 }
 
 /* Case-study panel as a Minecraft inventory window: black outline on the
@@ -957,18 +938,6 @@ h2 {
   --line: #8b8b8b;
 }
 
-:is(.mc-window, .mc-toast) .text-fg {
-  color: var(--fg);
-}
-
-:is(.mc-window, .mc-toast) .text-muted {
-  color: var(--muted);
-}
-
-:is(.mc-window, .mc-toast) .text-dim {
-  color: var(--dim);
-}
-
 .mc-window .border-line {
   border-color: var(--mc-shadow);
 }
@@ -976,11 +945,13 @@ h2 {
 .mc-title {
   color: var(--mc-title);
   font-family: "Monocraft", ui-monospace, monospace;
-  font-size: 16px;
+  font-size: 1rem;
 }
 
-/* The scrolling reading area sits in a sunken well. */
+/* The scrolling reading area sits in a sunken well. Scrolling past its end
+   never scrolls the page behind the panel. */
 .mc-well {
+  overscroll-behavior: contain;
   background-color: var(--mc-well);
   border: 3px solid;
   border-color: var(--mc-shadow) var(--mc-hi) var(--mc-hi) var(--mc-shadow);
@@ -996,16 +967,25 @@ h2 {
     inset -2px -2px 0 #4c4c4c;
   color: #ffffff;
   font-family: "Monocraft", ui-monospace, monospace;
-  font-size: 14px;
+  font-size: 0.875rem;
   text-shadow: 2px 2px 0 #3f3f3f;
 }
 
-.mc-button:is(:hover, :focus-visible) {
-  background: #7a84bd;
+/* White text on #6970b0 is 4.62:1. The global :focus-visible ring marks focus. */
+.mc-button:focus-visible {
+  background: #6970b0;
   box-shadow:
-    inset 2px 2px 0 #b6bdf0,
-    inset -2px -2px 0 #535b8c;
-  outline: none;
+    inset 2px 2px 0 #a3aaea,
+    inset -2px -2px 0 #464c80;
+}
+
+@media (hover: hover) {
+  .mc-button:hover {
+    background: #6970b0;
+    box-shadow:
+      inset 2px 2px 0 #a3aaea,
+      inset -2px -2px 0 #464c80;
+  }
 }
 
 .mc-window .case-head h2,
@@ -1029,7 +1009,7 @@ h2 {
 }
 
 .mc-tag {
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.3;
 }
 
@@ -1071,7 +1051,7 @@ h2 {
 
 .mc-toast-result {
   font-family: "Monocraft", ui-monospace, monospace;
-  font-size: 17px;
+  font-size: 1.0625rem;
   line-height: 1.35;
   color: var(--toast-title);
   text-shadow: 2px 2px 0 var(--toast-shadow);
@@ -1090,7 +1070,7 @@ h2 {
 
 @media (min-width: 768px) {
   .mc-toast-result {
-    font-size: 19px;
+    font-size: 1.1875rem;
   }
 
   /* 48px is exactly 3x the 16px item art, so the pixels stay even. */
@@ -1108,6 +1088,30 @@ h2 {
 
 /* Card descriptions: one step larger than the 12px labels, for easier reading. */
 .card-desc {
-  font-size: 13px;
+  font-size: 0.8125rem;
   line-height: 1.55;
+}
+
+/* Playground collapse: the script sets --pg-h to just past the newest cards.
+   The mask fades the cut row into the page background, whatever the theme. */
+.pg-cards.is-collapsed {
+  max-height: var(--pg-h);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 12rem), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 12rem), transparent);
+}
+
+.pg-cards.is-animating {
+  transition: max-height 600ms ease;
+}
+
+.pg-cards.is-animating.is-opening {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-cards.is-animating {
+    transition: none;
+  }
 }

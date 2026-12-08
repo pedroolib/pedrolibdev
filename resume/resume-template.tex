@@ -1,0 +1,332 @@
+%~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`%
+%|||                              .-,--.                   .   .                                      |||%
+%|||                               '|__/ ,-. ,-. ,-. ,-,-. |-. |  ,-.                                 |||%
+%|||                               .|    |   |-' ,-| | | | | | |  |-'                                 |||%
+%|||                               `'    '   `-' `-' ' ' ' `-' `' `-'                                 |||%
+%*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.%
+
+% save as:
+% JaneDoe-resume-a.pdf
+% JaneDoe-resume-b.pdf
+% JaneDoe-resume-c.pdf
+
+
+%| _______________________________________________
+%| ================================= main settings
+\documentclass[a4paper,11pt]{article}
+
+
+%| _______________________________________________
+%| =================== Packages and package config
+% \usepackage{setspace}          % Control spacing between lines
+\usepackage{url}
+\usepackage{parskip} 	
+\usepackage{tabularx}          %tabularx environment
+\usepackage{enumitem}          %for lists within experience section
+\usepackage{titlesec}				
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{fontawesome5}      %for social icons
+\usepackage{booktabs}          % spacing for tabular x
+
+
+%| ::::::::: font encoding for some symbols
+\usepackage[T1]{fontenc}       % Font encoding to handle extended characters
+\usepackage[utf8]{inputenc}    % Input encoding for special characters
+
+
+%| ::::::::: font control and numbering for headings 
+\titleformat{\section}{\Large\robotomedium\raggedright}{}{0em}{}[\titlerule]
+\titleformat{\section}{\Large\scshape\raggedright}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{10pt}{10pt}
+
+
+% %| ::::::::: page style, ho header, centered number on footer
+%\pagestyle{plain}
+\pagestyle{empty}  % non-numbered pages
+
+
+%| ::::::::: other packages for formatting
+\RequirePackage{color}
+\RequirePackage{graphicx}
+\usepackage[usenames,dvipsnames]{xcolor}
+
+
+%| ::::::::: set the geometry of the page: margins and location of page numbers
+\usepackage{geometry}  % Geometry of the page margins
+\geometry{
+    letterpaper,
+    left     = 0.5in,
+    right    = 0.5in,
+    top      = 0.5in,
+    bottom   = 0.5in,
+    includefoot,
+    headsep  = 0in,
+    footskip = 0.25in,
+    includehead = false,
+    headheight  = 0pt
+    }
+
+
+%| ::::::::: centered version of 'X' col. type
+\newcolumntype{C}{>{\centering\arraybackslash}X} 
+
+
+%| ::::::::: to prevent spillover of tabular into next pages
+\usepackage{supertabular}
+\usepackage{tabularx}
+\newlength{\fullcollw}
+\setlength{\fullcollw}{0.47\textwidth}
+
+
+%| ::::::::: for publications
+\usepackage[style=authoryear,sorting=ydnt, maxbibnames=2, dashed=false]{biblatex}
+\addbibresource{publications.bib}
+\setlength\bibitemsep{1em}
+
+
+%| ::::::::: for hyperlinks and linked text
+%\usepackage[unicode, draft=false]{hyperref}
+\usepackage{hyperref}          % Support for hyperlinks and linked text
+\hypersetup{
+    colorlinks= true,          % Removes bounding box
+    allcolors = black,         % Color of internal links (sections, pages, etc.)
+    }
+
+
+%| ::::::::: job listing environments
+\newenvironment{jobshort}[2]
+    {
+    \begin{tabularx}{\linewidth}{@{}l X r@{}}
+    \textbf{#1} & \hfill &  #2 \\[3.75pt]
+    \end{tabularx}
+    }
+    {
+    }
+
+\newenvironment{joblong}[2]
+    {
+    \begin{tabularx}{\linewidth}{@{}l X r@{}}
+    \textbf{#1} & \hfill &  #2 \\[3.75pt]
+    \end{tabularx}
+    \begin{minipage}[t]{\linewidth}
+    \begin{itemize}[nosep,after=\strut, leftmargin=1em, itemsep=3pt,label=--]
+    }
+    {
+    \end{itemize}
+    \end{minipage}    
+    }
+
+
+% mini page makes the section unbrekable across pages
+\newenvironment{jobList}[4] % #1=title, #2=institution, #3=place, #4=date range
+    {
+    \begin{tabularx}{\linewidth}{@{}l X r@{}}
+    \underline{\textbf{#1}, #2 [#3]} & \hfill & #4 \\[3.75pt]
+    \end{tabularx}
+    %\begin{minipage}[t]{\linewidth}
+    \begin{itemize}[nosep,after=\strut, leftmargin=1em, itemsep=3pt,label=--]
+    }
+    {
+    \end{itemize}
+    \vspace{6pt}
+    %\end{minipage}    
+    }
+
+
+%| ::::::::: bullet-like listing
+\newcommand{\dr}[1]{\textbf{[}&\textbf{#1}&\textbf{]}}
+
+
+%| ::::::::: debug page outer frames
+%\usepackage{showframe}    
+
+
+
+
+%~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`%
+%|||                              .-,--.                            .                                 |||%
+%|||                              ' |   \ ,-. ,-. . . ,-,-. ,-. ,-. |-                                |||%
+%|||                              , |   / | | |   | | | | | |-' | | |                                 |||%
+%|||                              `-^--'  `-' `-' `-' ' ' ' `-' ' ' `'                                |||%
+%*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.%
+
+\begin{document}
+%| _______________________________________________
+%| ======================================== Ttitle
+
+\begin{tabularx}{\linewidth}{@{}l X r@{}}
+{\LARGE Jane Doe} & & 
+{\small
+  \href{https://linkedin.com/in/jane-doe}{\raisebox{-0.05\height}\faLinkedin\ jane-doe} \,|\, 
+  %\href{https://janedoe.dev}{\raisebox{-0.05\height}\faGlobe\ janedoe.dev} \,|\, 
+  \href{mailto:jane.doe@example.com}{\raisebox{-0.05\height}\faEnvelope\ jane.doe@example.com} \,|\, 
+  \href{tel:+15555550123}{\raisebox{-0.05\height}\faMobile\ +1.555.555.0123}
+} \\
+\end{tabularx}
+
+
+
+%| _______________________________________________
+%| ======================================= Summary
+\section{Summary}
+% version A
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+
+
+% version B
+%Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.
+
+% version C
+%Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.
+
+
+
+% \textit{Research Interests:} \\
+% Lorem • Ipsum • Dolor • Sit amet • Consectetur
+
+
+
+%| _______________________________________________
+%| ===================================== Education
+\section{Education}
+
+\begin{tabularx}{\linewidth}{@{}c@{}c@{}c@{\hspace{0.75em}}X@{}}
+\dr{2020 - 2025} & PhD Swarm Robotics, Mechanical Engineering, Example State University, USA \\
+\dr{2020 - 2022} & M.S. Control Systems, Mechanical Engineering, Example State University, USA \\
+\dr{2015 - 2019} & B.S. in Electrical Engineering, Placeholder Institute of Technology, Canada \\
+\dr{2017 - 2018} & Computer Science (exchange program), Sample University, Netherlands \\
+\end{tabularx}
+
+
+
+%| _______________________________________________
+%| ================================== Appointments
+\section{Appointments}
+
+% Most recent position
+\begin{jobList}{Research Scientist}{Acme Robotics Institute}{Springfield, USA}{Jan 2025 -- pres}
+  \item Launched a multi-agent autonomy group building decentralized coordination stacks for fleets of low-cost ground robots
+  \item Leading a cross-functional team of 8 engineers delivering a sim-to-real pipeline adopted by 3 internal product lines
+  \item Organized a regional robotics hackathon (200+ participants, 4 challenge tracks), raising \$20K USD from local sponsors
+  \item Established research collaborations with 2 partner universities, hosting 10+ visiting students per year
+  \item Developed internal workshops on ROS 2, state estimation, and field testing best practices
+\end{jobList}
+
+
+% Graduate research
+\begin{jobList}{PhD, Swarm Robotics}{Example State University}{Springfield, USA}{Aug 2020 -- May 2025}
+  \item Doctoral thesis: Emergent consensus and task allocation in heterogeneous robot swarms
+  \item Built and maintained a 50-robot indoor testbed with motion capture for repeatable multi-agent experiments
+  \item Formulated distributed control laws with provable convergence guarantees under communication dropouts
+  \item Benchmarked reinforcement learning policies against classical planners across 10,000+ simulated scenarios
+\end{jobList}
+
+
+% Industry role
+\begin{jobList}{Robotics Engineer}{Widget Dynamics Inc.}{Toronto, CA}{Jun 2019 -- Jul 2020}
+  \item Owned firmware and sensor integration for an autonomous inventory-scanning robot used in retail stores
+  \item Drove the transition from prototype to pilot deployment across 12 store locations
+  \item Designed a LiDAR--camera calibration routine that reduced setup time from hours to minutes
+  \item Implemented a battery-aware docking behavior, improving fleet uptime by 15\%
+  \item Wrote automated hardware-in-the-loop tests covering 80\% of embedded modules
+  \item Mentored 4 engineering co-op students
+\end{jobList}
+
+
+% Early-career role
+\begin{jobList}{Engineering Intern}{Placeholder Automation Ltd.}{Toronto, CA}{May 2018 -- Aug 2018}
+  \item Programmed PLC routines for a conveyor sorting cell, increasing line throughput by 10\%
+\end{jobList}
+
+
+
+% %| _______________________________________________
+% %| ====================================== Projects
+% \section{Projects}
+% \begin{tabularx}{\linewidth}{ @{}l r@{} }
+% \textbf{Some Project} & \hfill \href{https://some-link.com}{Link to Demo} \\[3.75pt]
+% \multicolumn{2}{@{}X@{}}{long long line of blah blah that will wrap when the table fills the column width long long line of blah blah that will wrap when the table fills the column width long long line of blah blah that will wrap when the table fills the column width long long line of blah blah that will wrap when the table fills the column width}  \\
+% \end{tabularx}
+
+
+
+%| _______________________________________________
+%| ================ Presentations and Publications
+\section{Presentations and Publications}
+\begin{refsection}[publications.bib]
+\nocite{*}
+\printbibliography[heading=none]
+\end{refsection}
+
+
+
+%| _______________________________________________
+%| ======================= Scholarships and Awards
+\section{Scholarships and Awards}
+\begin{tabularx}{\linewidth}{@{}c@{}c@{}c@{\hspace{0.75em}}X@{}}
+\dr{MAR 2024} & International Swarm Robotics Challenge, Lisbon, Portugal (team lead) \hfill (2nd place) \\
+\dr{SEP 2023} & Graduate Innovation Grant, Example State University \hfill (10k USD) \\
+\dr{JAN 2022} & Best Student Paper Award, Conference on Autonomous Systems \\
+\dr{2020 — 2025} & Graduate Research Fellowship, National Science Placeholder Agency \hfill (120k USD) \\
+\dr{APR 2019} & Undergraduate Capstone Design Award, Placeholder Institute of Technology \\
+\dr{2015 — 2019} & Dean's List, Placeholder Institute of Technology \\
+\end{tabularx}
+
+
+
+%| _______________________________________________
+%| ==================================== Other Work
+\section{Other Work}
+% % Organization — Role
+% \begin{jobList}{Volunteer}{Some Club}{City, Country}{Mon YYYY -- Present}
+%   \item One-line description of the role.
+% \end{jobList}
+
+% Volunteer role
+\begin{jobList}{Mentor}{Robots for Kids Foundation}{Springfield, USA}{Sep 2021 -- May 2025}
+  \item Mentored high-school robotics teams through build season, 
+        coaching design reviews and programming; 
+        3 teams advanced to the state championship.
+\end{jobList}
+
+
+
+%| _______________________________________________
+%| ======================================== Skills
+\section{Skills}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+
+Robotics
+& \normalsize{Multi-agent systems, motion planning, state estimation, SLAM, sensor fusion} \\
+\addlinespace[6pt]
+
+Engineering
+& \normalsize{System integration, prototyping, field testing, hardware-in-the-loop validation} \\
+\addlinespace[6pt]
+
+Embedded
+& \normalsize{Microcontrollers, firmware (C/C++), CAN bus, motor drivers, PCB bring-up} \\
+\addlinespace[6pt]
+
+Methods
+& \normalsize{Distributed control, optimization, reinforcement learning, probabilistic modeling} \\
+\addlinespace[6pt]
+
+Software \& Tools
+& \normalsize{Python, C++, ROS 2, Gazebo, Git, Docker, PyTorch} \\
+
+\end{tabularx}
+
+
+
+
+\vfill
+\center{\footnotesize Last updated: \today}
+
+% ...................................................................................................... %
+% .............................................FOOTTER.................................................. %
+% ...................................................................................................... %
+\end{document}
+
+% EOF EOF EOF EOF EOF EOF EOF EOF EOF EOF EOF EOF EOF EOF EOF EOF EOF EOF EOF EOF EOF EOF EOF EOF EOF EOF%
