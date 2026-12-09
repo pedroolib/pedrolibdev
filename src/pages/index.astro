@@ -1676,7 +1676,7 @@ const discs = [
           return next ? offsetInList(next) + PEEK : null;
         };
         const setButton = () => {
-          pgBtn.innerHTML = open ? 'See less <span aria-hidden="true">↑</span>' : 'Show more <span aria-hidden="true">↓</span>';
+          pgBtn.innerHTML = open ? 'Show less <span aria-hidden="true">↑</span>' : 'Show more <span aria-hidden="true">↓</span>';
           pgBtn.setAttribute('aria-expanded', String(open));
         };
         const measure = () => {
