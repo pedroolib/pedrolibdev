@@ -49,7 +49,7 @@
   --duration-fast: 150ms; /* hover, small fades, every exit */
   --duration-reveal: 300ms; /* scroll fade-up */
   --duration-panel: 300ms; /* case-study drawer enter */
-  --duration-expand: 400ms; /* Playground see more / see less */
+  --duration-expand: 400ms; /* Playground show more / show less */
 }
 
 /* Warm overlay matches --ink and hides most of the iron grid behind text.

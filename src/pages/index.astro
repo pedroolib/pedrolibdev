@@ -747,7 +747,7 @@ const discs = [
         </div>
         </div>
         <div class="pg-more mt-8 flex justify-center" hidden>
-          <button type="button" class="pg-more-btn mc-button" aria-controls="playground-cards" aria-expanded="false">See more <span aria-hidden="true">↓</span></button>
+          <button type="button" class="pg-more-btn mc-button" aria-controls="playground-cards" aria-expanded="false">Show more <span aria-hidden="true">↓</span></button>
         </div>
       </section>
         </div>
@@ -1659,7 +1659,7 @@ const discs = [
       window.addEventListener('hashchange', openFromHash);
 
       // Playground: show the newest cards (4 in two columns, 3 in one) plus a
-      // faded peek of the next row, and a See more button for the rest.
+      // faded peek of the next row, and a Show more button for the rest.
       const pgCards = document.getElementById('playground-cards');
       const pgMore = document.querySelector('.pg-more');
       const pgBtn = pgMore?.querySelector('.pg-more-btn');
@@ -1676,7 +1676,7 @@ const discs = [
           return next ? offsetInList(next) + PEEK : null;
         };
         const setButton = () => {
-          pgBtn.innerHTML = open ? 'See less <span aria-hidden="true">↑</span>' : 'See more <span aria-hidden="true">↓</span>';
+          pgBtn.innerHTML = open ? 'See less <span aria-hidden="true">↑</span>' : 'Show more <span aria-hidden="true">↓</span>';
           pgBtn.setAttribute('aria-expanded', String(open));
         };
         const measure = () => {
@@ -1736,7 +1736,7 @@ const discs = [
           setButton();
           cancelPending();
           // Start from the current height (full, or partway through an
-          // interrupted See more) so max-height animates down from there.
+          // interrupted Show more) so max-height animates down from there.
           pgCards.classList.remove('is-animating', 'is-opening');
           pgCards.style.setProperty('--pg-h', `${pgCards.getBoundingClientRect().height}px`);
           pgCards.classList.add('is-collapsed');
