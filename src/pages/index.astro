@@ -133,8 +133,8 @@ const work = [
     year: '25—Now',
     title: 'VantTec USV Perception — Camera and LiDAR fusion for RoboBoat',
     what: 'A ROS 2 node that fuses YOLO detections with Velodyne LiDAR points to measure how far away each buoy is. Live on the boat: 4.3 m measured, 4.26 m by tape measure.',
-    impact: 'Brought back the object ranges that the old pipeline stopped publishing, with a LiDAR-camera calibration of 1.5 px mean reprojection error. I am bringing it to RoboBoat 2027.',
-    stack: 'ROS 2 Humble, Python, C++, OpenCV, NumPy, TensorRT, ONNX, YOLO, Velodyne VLP-16, Gazebo Harmonic, rosbag2, Docker, NVIDIA Jetson, XBee telemetry, systemd, Git',
+    impact: 'Brought back the object ranges that the old pipeline stopped publishing, with a LiDAR-camera calibration of 1.5 px mean reprojection error. Motion and latency compensation cut the ranging error in turns from 0.49 m to 0.18 m in simulation. I am bringing it to RoboBoat 2027.',
+    stack: 'ROS 2 Humble, Python, C++, OpenCV, NumPy, TensorRT, ONNX, YOLO, Velodyne VLP-16, Gazebo Harmonic, rosbag2, Docker, NVIDIA Jetson, SBG INS, XBee telemetry, systemd, Git',
     team: 'USV Perception Lead on the VantTec student robotics team.',
   },
   {
@@ -176,6 +176,16 @@ const work = [
 ];
 
 const playground = [
+  {
+    title: 'humanoidHarness — Unitree G1, LLM agents, MCP, MuJoCo',
+    desc: 'A VantTec team project: an LLM agent drives a Unitree G1 humanoid with BrainCo Revo2 hands. The agent explores a new task once, then compiles the steps that worked into a Python skill that runs with no AI. In simulation, storing two cups in a drawer took 8 min and US$0.62 the first time, and 53 s and US$0.10 the second. I built the robot service that owns every safety limit, its MCP server, the rules for when a skill earns trust, and a benchmark that compares models and agent harnesses.',
+    poster: '/playground/humanoidharness/poster.jpg',
+    video: '/playground/humanoidharness/humanoid-demo.mp4',
+    videoW: 960,
+    videoH: 720,
+    videoAlt: 'Demo video, sped up: in a MuJoCo simulation, the Unitree G1 humanoid opens a drawer on the table, puts a red cup and a blue cup inside, and closes it',
+    repo: 'https://github.com/EMendezJ/humanoidHarness/tree/v2-robot-service',
+  },
   {
     title: 'AgroZumo — FreeRTOS SMP, CAN, Raspberry Pi Pico',
     desc: 'A four-student team project for an embedded systems course. A Zumo 2040 scale tractor gets its pose from a ceiling camera through a Pico 2 W and a 500 kbps CAN bus, and takes audio tone commands. With FreeRTOS SMP on both chips, it finishes the 14-waypoint lap in 26 s, down from 36 s. I wrote the firmware for both boards, the audio detector, and the PC tools.',
@@ -1378,6 +1388,36 @@ const discs = [
               <section>
                 <h3 class="font-bold text-fg">Testing on the water</h3>
                 <p class="text-muted">We tested in an indoor pool at home, on open lakes at events, and live on the boat at Presa de La Boca. A lake brings glare, reflections, drifting buoys and a boat that never sits still. Appearance alone is hard to trust there, so the design takes distance from LiDAR range. During one task, the old depth-camera pipeline silently stopped publishing objects. The logs showed hundreds of detections going in and zero objects coming out. My rebuild replaced that pipeline.</p>
+              </section>
+
+              <section>
+                <h3 class="font-bold text-fg">A simulator that lies like the real sensors</h3>
+                <p class="text-muted">Lake days are few, so I built the vision stack a test bench in Gazebo. The simulated boat carries a camera like the C920 and a LiDAR like the VLP-16. A degrader node adds what Gazebo does not make: motion blur, sun glare, water drops on the lens, MJPEG compression, USB delay and the 100 ms LiDAR sweep. A synthetic detector misses small and blurred buoys the way YOLO does. From there on, the ranging node, the obstacle map and the missions are the real boat code. An evaluator draws every detection next to the true buoy in RViz and in Gazebo, with its error.</p>
+                <p class="text-muted">The simulator found bugs before the lake did. Its INS gave the heading in a different frame than the position, so the boat read 0° while it faced east. Every mission tuned in simulation before that fix used a wrong heading.</p>
+              </section>
+
+              <figure>
+                <video
+                  class="h-auto w-full border border-line"
+                  src="/projects/vanttec/latency-compensation.mp4"
+                  poster="/projects/vanttec/latency-compensation-poster.jpg"
+                  width="1280"
+                  height="720"
+                  controls
+                  data-panel-autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  aria-label="Side-by-side replay of a recorded turn on the lake. With the lab latency of 0.11 s, the LiDAR points slide off a green buoy and the range reads the far shore, 25.1 m. With the boat-measured 0.30 s, the points stay on the buoy and the range reads 4.0 m."
+                ></video>
+                <figcaption>The same recorded turn, ranged twice. Only the assumed camera latency changes.</figcaption>
+              </figure>
+
+              <section>
+                <h3 class="font-bold text-fg">Ranging while the boat turns</h3>
+                <p class="text-muted">When the boat turns, every LiDAR scan sees the buoy in a different place, and the photo is already old when YOLO boxes it. So the node keeps 3 s of boat poses. It de-skews each LiDAR point with its own timestamp, ranges the box at the moment the photo was taken, then moves the result to where the boat is now. In simulation, the mean ranging error in turns went from 0.49 m to 0.18 m, the forward bias from 0.12 m to 0.01 m, and false obstacles from 35 to 12.</p>
+                <p class="text-muted">That only works with the right photo age. A screen-clock test in the lab gave 0.11 s from camera to box. On recorded turns from the boat, 0.30 s fit best: in turns, the median distance from a detection to its buoy center fell from 0.69 m to 0.48 m, and the map split the buoys into 59 groups instead of 74. I also measured the camera position from the INS by tape, and the INS noise from a 10-minute bag with the boat tied at the dock: 0.29 m north and 0.28 m east. Those values now drive the simulator too.</p>
               </section>
 
               <section>
