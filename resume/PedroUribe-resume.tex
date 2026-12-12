@@ -1,182 +1,22 @@
-%~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`%
-%|||                              .-,--.                   .   .                                      |||%
-%|||                               '|__/ ,-. ,-. ,-. ,-,-. |-. |  ,-.                                 |||%
-%|||                               .|    |   |-' ,-| | | | | | |  |-'                                 |||%
-%|||                               `'    '   `-' `-' ' ' ' `-' `' `-'                                 |||%
-%*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.%
+% Master resume: every entry, approved wording. Two pages.
+% Tailored versions start from this file and live in ~/Projects/personal/applications.
 
-% save as:
-% PedroUribe-resume.pdf
-
-
-%| _______________________________________________
-%| ================================= main settings
 \documentclass[a4paper,11pt]{article}
+\input{style}
 
-
-%| _______________________________________________
-%| =================== Packages and package config
-% \usepackage{setspace}          % Control spacing between lines
-\usepackage{url}
-\usepackage{parskip} 	
-\usepackage{tabularx}          %tabularx environment
-\usepackage{enumitem}          %for lists within experience section
-\usepackage{titlesec}				
-\usepackage{multicol}
-\usepackage{multirow}
-\usepackage{fontawesome5}      %for social icons
-\usepackage{booktabs}          % spacing for tabular x
-
-
-%| ::::::::: font encoding for some symbols
-\usepackage[T1]{fontenc}       % Font encoding to handle extended characters
-\usepackage[utf8]{inputenc}    % Input encoding for special characters
-\input{glyphtounicode}         % keep ligatures (fi, fl) readable for ATS parsers
-\pdfgentounicode=1
-
-
-%| ::::::::: font control and numbering for headings 
-\titleformat{\section}{\Large\robotomedium\raggedright}{}{0em}{}[\titlerule]
-\titleformat{\section}{\Large\scshape\raggedright}{}{0em}{}[\titlerule]
-\titlespacing{\section}{0pt}{9pt}{8pt}
-
-
-% %| ::::::::: page style, ho header, centered number on footer
-%\pagestyle{plain}
-\pagestyle{empty}  % non-numbered pages
-
-
-%| ::::::::: other packages for formatting
-\RequirePackage{color}
-\RequirePackage{graphicx}
-\usepackage[usenames,dvipsnames]{xcolor}
-
-
-%| ::::::::: set the geometry of the page: margins and location of page numbers
-\usepackage{geometry}  % Geometry of the page margins
-\geometry{
-    letterpaper,
-    left     = 0.5in,
-    right    = 0.5in,
-    top      = 0.5in,
-    bottom   = 0.5in,
-    includefoot,
-    headsep  = 0in,
-    footskip = 0.25in,
-    includehead = false,
-    headheight  = 0pt
-    }
-
-
-%| ::::::::: centered version of 'X' col. type
-\newcolumntype{C}{>{\centering\arraybackslash}X} 
-
-
-%| ::::::::: to prevent spillover of tabular into next pages
-\usepackage{supertabular}
-\usepackage{tabularx}
-\newlength{\fullcollw}
-\setlength{\fullcollw}{0.47\textwidth}
-
-
-%| ::::::::: for publications
-% (biblatex not needed: presentations are listed by hand in the same author-year style)
-
-
-%| ::::::::: for hyperlinks and linked text
-%\usepackage[unicode, draft=false]{hyperref}
-\usepackage{hyperref}          % Support for hyperlinks and linked text
-\hypersetup{
-    colorlinks= true,          % Removes bounding box
-    allcolors = black,         % Color of internal links (sections, pages, etc.)
-    }
-
-
-%| ::::::::: job listing environments
-\newenvironment{jobshort}[2]
-    {
-    \begin{tabularx}{\linewidth}{@{}l X r@{}}
-    \textbf{#1} & \hfill &  #2 \\[3.75pt]
-    \end{tabularx}
-    }
-    {
-    }
-
-\newenvironment{joblong}[2]
-    {
-    \begin{tabularx}{\linewidth}{@{}l X r@{}}
-    \textbf{#1} & \hfill &  #2 \\[3.75pt]
-    \end{tabularx}
-    \begin{minipage}[t]{\linewidth}
-    \begin{itemize}[nosep,after=\strut, leftmargin=1em, itemsep=3pt,label=--]
-    }
-    {
-    \end{itemize}
-    \end{minipage}    
-    }
-
-
-% mini page makes the section unbrekable across pages
-\newenvironment{jobList}[4] % #1=title, #2=institution, #3=place, #4=date range
-    {
-    \begin{tabularx}{\linewidth}{@{}l X r@{}}
-    \underline{\textbf{#1}, #2 [#3]} & \hfill & #4 \\[3.75pt]
-    \end{tabularx}
-    %\begin{minipage}[t]{\linewidth}
-    \begin{itemize}[nosep,after=\strut, leftmargin=1em, itemsep=3pt,label=--]
-    }
-    {
-    \end{itemize}
-    \vspace{6pt}
-    %\end{minipage}    
-    }
-
-
-%| ::::::::: project listing (same look as jobList, no underline)
-\newenvironment{projectList}[3] % #1=title, #2=subtitle, #3=right-hand text (link / date)
-    {
-    \begin{tabularx}{\linewidth}{@{}l X r@{}}
-    \textbf{#1}\, \textit{#2} & \hfill & #3 \\[3.75pt]
-    \end{tabularx}
-    \begin{itemize}[nosep,after=\strut, leftmargin=1em, itemsep=3pt,label=--]
-    }
-    {
-    \end{itemize}
-    \vspace{4pt}
-    }
-
-
-%| ::::::::: bullet-like listing
-\newcommand{\dr}[1]{\textbf{[}&\textbf{#1}&\textbf{]}}
-
-
-%| ::::::::: debug page outer frames
-%\usepackage{showframe}    
-
-
-
-
-%~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`%
-%|||                              .-,--.                            .                                 |||%
-%|||                              ' |   \ ,-. ,-. . . ,-,-. ,-. ,-. |-                                |||%
-%|||                              , |   / | | |   | | | | | |-' | | |                                 |||%
-%|||                              `-^--'  `-' `-' `-' ' ' ' `-' ' ' `'                                |||%
-%*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.%
+% tuned to fit two pages (see the knobs in style.tex)
+\setlength{\itemgap}{1.5pt}
+\setlength{\headgap}{2pt}
+\setlength{\jobgap}{4pt}
+\setlength{\projectgap}{3pt}
+\titlespacing{\section}{0pt}{7pt}{5pt}
+\geometry{top=0.4in, bottom=0.4in, ignorefoot}
 
 \begin{document}
 %| _______________________________________________
 %| ======================================== Ttitle
 
-\begin{tabularx}{\linewidth}{@{}l X r@{}}
-{\LARGE Pedro Librado Uribe Reyes} & & {\small Monterrey, Mexico} \\[2pt]
-\multicolumn{3}{@{}l@{}}{\small
-  \href{https://pedrolib.dev}{\raisebox{-0.05\height}\faGlobe\ pedrolib.dev} \,|\, 
-  \href{https://github.com/pedroolib}{\raisebox{-0.05\height}\faGithub\ pedroolib} \,|\, 
-  \href{https://www.linkedin.com/in/pedro-librado}{\raisebox{-0.05\height}\faLinkedin\ pedro-librado} \,|\, 
-  \href{mailto:libradouribe25@gmail.com}{\raisebox{-0.05\height}\faEnvelope\ libradouribe25@gmail.com} \,|\, 
-  \href{tel:+526864158800}{\raisebox{-0.05\height}\faMobile\ +52 686 415 8800}
-} \\
-\end{tabularx}
+\resumeheader
 
 
 
@@ -206,12 +46,45 @@ Robotics engineering student building robot perception, embedded firmware and ed
 
 
 %| _______________________________________________
+%| ======================================== Skills
+\section{Skills}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+
+Robotics
+& \normalsize{ROS 2, Gazebo, MuJoCo, Unitree G1 SDK (DDS), LiDAR--camera calibration and sensor fusion, PID + feedforward, WPILib} \\
+\addlinespace[3pt]
+
+Edge AI \& Vision
+& \normalsize{PyTorch (Ultralytics YOLO), SAM 2, CUDA, TensorRT, ONNX, OpenCV, NVIDIA Jetson, LLM agents (tool use, MCP)} \\
+\addlinespace[3pt]
+
+Embedded
+& \normalsize{STM32, ESP32, bare-metal C, FreeRTOS, FPGA (VHDL/Verilog), UART, CAN, MQTT} \\
+\addlinespace[3pt]
+
+Software \& Tools
+& \normalsize{Python, C/C++, Java, MATLAB/Simulink, Linux, Docker, Git, PostgreSQL, Agile/Scrum} \\
+\addlinespace[3pt]
+
+Languages
+& \normalsize{Spanish (native), English (fluent)} \\
+\addlinespace[3pt]
+
+Interests
+& \normalsize{Flag football: league champion (men's 2025 and 2026, mixed 2025, 2024 with finals MVP)} \\
+
+\end{tabularx}
+
+
+
+%| _______________________________________________
 %| ==================================== Experience
 \section{Experience}
 
 \begin{jobList}{USV Perception Lead}{\href{https://pedrolib.dev/\#vanttec}{VantTec}, Tecnológico de Monterrey}{Monterrey, MX}{2025 -- Present}
   \item Own the boat's perception end to end (dataset, detector, ranging, calibration, field comms) in team-wide Scrum sprints; replaced the stereo camera, which never gave reliable depth on water and later failed, with webcam + Velodyne VLP-16 LiDAR fusion in ROS 2, keeping the old message interface so mission code needed no changes
   \item Wrote the LiDAR-to-bounding-box ranging node (median range, MAD outlier rejection): 4.3 m measured vs.\ 4.26 m by tape live on the Jetson; markers ranged out to 15--17 m on recorded field data
+  \item Replayed 3,443 real boat detections to find the camera latency (0.25--0.30 s, about 3$\times$ the 0.11 s lab value); correcting it cut median buoy error in turns by 22\% and duplicate buoys in the map (79 to 64 groups)
   \item Built a custom LiDAR--camera calibration tool for the sparse 16-ring cloud (plane and board fitting + solvePnP), cutting reprojection error from 13 px to 1.5 px; wrote the team's calibration guide
   \item Trained the YOLO buoy detector (Ultralytics, PyTorch, CUDA) and deployed it as a TensorRT engine on NVIDIA Jetson after validation in Gazebo Harmonic and rosbag2 data; set up SocketCAN, XBee telemetry and remote radio access for field tests
 \end{jobList}
@@ -236,8 +109,14 @@ Robotics engineering student building robot perception, embedded firmware and ed
 %| ====================================== Projects
 \section{Projects}
 
+\begin{projectList}{\href{https://github.com/EMendezJ/humanoidHarness/tree/v2-robot-service}{humanoidHarness}}{-- LLM agents for humanoid manipulation (VantTec, 2026)}{\href{https://github.com/EMendezJ/humanoidHarness/tree/v2-robot-service}{github.com/EMendezJ/humanoidHarness}}
+  \item An LLM agent drives a Unitree G1 with BrainCo Revo2 hands (MuJoCo; real G1 in progress): it explores a task once and compiles it into a verified Python skill. Cups into a drawer: 8 min and US\$0.62 first run, 53 s and US\$0.10 with skills
+  \item Built the object finder: depth clusters seed SAM 2.1 point prompts and each mask becomes a 3D grasp target; 3D error 0.1--0.6 cm vs.\ 0.3--0.9 cm from depth alone (12 sim scenes), 30 ms per mask on an RTX 5060
+  \item Built the robot service that owns every safety limit (workspace, speed cap, collisions, operator switch), its MCP server, and a benchmark of models and agent harnesses on hidden seeds
+\end{projectList}
+
 \begin{projectList}{\href{https://pedrolib.dev/\#uribot}{Uribot}}{-- AI automation SaaS for small businesses (founder)}{\href{https://uribot.chat}{uribot.chat}}
-  \item Built and run a multi-tenant platform turning WhatsApp, Instagram and Messenger chats into quotes and bookings via LLM function calling, with human handoff; 2 active businesses, $\sim$500 messages/month (85\% sent by the bot), $\sim$US\$1,500 revenue
+  \item Built and run a multi-tenant platform turning WhatsApp, Instagram and Messenger chats into quotes and bookings via LLM function calling, with human handoff; 2 active businesses, $\sim$500 messages/month (85\% by the bot), $\sim$US\$1,500 revenue
   \item Self-managed stack: Python, Flask, PostgreSQL, Redis, Chatwoot, MinIO, Docker, Coolify, Traefik
 \end{projectList}
 
@@ -261,8 +140,9 @@ Robotics engineering student building robot perception, embedded firmware and ed
 
 %| _______________________________________________
 %| ======================= Scholarships and Awards
-\section{Awards}
+\section{Awards and Certifications}
 \begin{tabularx}{\linewidth}{@{}c@{}c@{}c@{\hspace{0.75em}}X@{}}
+\dr{2026} & \href{https://learn.nvidia.com/certificates?id=tSoHwokCRzCSTpO6RrPrMg}{NVIDIA DLI: Computer Vision for Industrial Inspection} (TAO, TensorRT, Triton) \hfill (certificate) \\
 \dr{2026} & Carrier Keep It Cool Hackathon, Monterrey (SentinelBox) \hfill (1st place) \\
 \dr{2026} & RoboBoat 2026, autonomous surface vehicle competition (VantTec) \hfill (top Latin American team) \\
 \dr{2023-24} & FRC Regionals: Hermosillo 2024 (3rd place, Spirit Award); Monterrey 2023 (5th, Imagery Award) \\
@@ -276,9 +156,7 @@ Robotics engineering student building robot perception, embedded firmware and ed
 %| _______________________________________________
 %| ================ Presentations
 \section{Presentations}
-\hangindent=1em\hangafter=1 Uribe, P. and O.~D. Martínez Blackaller (Aug.\ 2023). \textit{High-performance processor design for artificial intelligence}. Presented at the ENLACE Closing Conference, UC San Diego. La Jolla, USA.
-
-\hangindent=1em\hangafter=1 Uribe, P. (Sept.\ 2023). \textit{High-performance processor design for artificial intelligence}. Invited speaker, UCSD-ENLACE-México Symposium. Tijuana, Mexico.
+\hangindent=1em\hangafter=1 Uribe, P. and O.~D. Martínez Blackaller (2023). \textit{High-performance processor design for artificial intelligence}. ENLACE Closing Conference, UC San Diego, La Jolla, USA (Aug.); UCSD-ENLACE-México Symposium, Tijuana, Mexico (Sept., invited speaker).
 
 
 
@@ -293,41 +171,12 @@ Robotics engineering student building robot perception, embedded firmware and ed
 
 
 
-%| _______________________________________________
-%| ======================================== Skills
-\section{Skills}
-\begin{tabularx}{\linewidth}{@{}l X@{}}
-
-Robotics
-& \normalsize{ROS 2, Gazebo, LiDAR--camera calibration and sensor fusion, PID + feedforward, WPILib} \\
-\addlinespace[3pt]
-
-Edge AI \& Vision
-& \normalsize{PyTorch (Ultralytics YOLO), CUDA, TensorRT, ONNX, OpenCV, NVIDIA Jetson} \\
-\addlinespace[3pt]
-
-Embedded
-& \normalsize{STM32, ESP32, bare-metal C, FreeRTOS, FPGA (VHDL/Verilog), UART, CAN, MQTT} \\
-\addlinespace[3pt]
-
-Software \& Tools
-& \normalsize{Python, C/C++, Java, MATLAB/Simulink, Linux, Docker, Git, PostgreSQL, Agile/Scrum} \\
-\addlinespace[3pt]
-
-Languages
-& \normalsize{Spanish (native), English (fluent)} \\
-\addlinespace[3pt]
-
-Interests
-& \normalsize{Flag football: league champion (men's 2025 and 2026, mixed 2025, 2024 with finals MVP)} \\
-
-\end{tabularx}
 
 
 
 
-\vfill
-\center{\footnotesize Last updated: \today}
+
+% No "Last updated" line: it pushed the CV to a third page. The PDF date shows when it was built.
 
 % ...................................................................................................... %
 % .............................................FOOTTER.................................................. %

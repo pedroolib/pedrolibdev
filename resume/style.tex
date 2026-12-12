@@ -1,0 +1,171 @@
+%~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`~.~`%
+%|||  Shared resume layout. Every resume does:                                                       |||%
+%|||      \documentclass[a4paper,11pt]{article}   % 10pt or 11pt, the font size is chosen per resume   |||%
+%|||      \input{style}                                                                              |||%
+%|||      ... then, only if this resume needs it, override the knobs below ...                      |||%
+%|||      \begin{document}                                                                           |||%
+%|||                                                                                                 |||%
+%|||  The defaults are the roomy two-page master. They are a starting point, not a rule.             |||%
+%|||  Tune a resume only as much as its content needs, and keep it readable.                         |||%
+%|||                                                                                                 |||%
+%|||  Knobs, in the order to reach for them when content runs long:                                 |||%
+%|||    1. Cut or merge a weak bullet. Content first, spacing last.                                  |||%
+%|||    2. \setlength{\itemgap}{1pt}         space between bullets        (default 3pt)            |||%
+%|||    3. \setlength{\headgap}{1pt}         space under an entry title   (default 3.75pt)         |||%
+%|||    4. \setlength{\jobgap}{3pt}          space after a job            (default 6pt)            |||%
+%|||       \setlength{\projectgap}{2pt}      space after a project        (default 4pt)            |||%
+%|||    5. \titlespacing{\section}{0pt}{6pt}{4pt}            (default {9pt}{8pt})                   |||%
+%|||       \renewcommand{\sectionsize}{\large}               (default \Large)                       |||%
+%|||    6. \geometry{top=0.4in, bottom=0.35in, ignorefoot}   (default 0.5in, 0.5in, includefoot)    |||%
+%|||    7. \documentclass 10pt instead of 11pt. Last resort: it shrinks all text.                   |||%
+%|||  Values used so far: the one-page resume uses all of 2 to 7. The research one adds \raggedbottom. |||%
+%|||  The master uses a lighter 2 to 6 to stay on two pages: see the top of PedroUribe-resume.tex.    |||%
+%|||  When content runs short on one page, go the other way: give the space back.                   |||%
+%|||  Never go below 10pt text or 0.35in margins.                                                    |||%
+%*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.*.%
+
+
+%| _______________________________________________
+%| =================== Packages and package config
+\usepackage{url}
+\usepackage{parskip}
+\usepackage{tabularx}          % tabularx environment
+\usepackage{enumitem}          % for lists within experience section
+\usepackage{titlesec}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage{fontawesome5}      % for social icons
+\usepackage{booktabs}          % spacing for tabular x
+
+
+%| ::::::::: font encoding for some symbols
+\usepackage[T1]{fontenc}       % Font encoding to handle extended characters
+\usepackage[utf8]{inputenc}    % Input encoding for special characters
+\input{glyphtounicode}         % keep ligatures (fi, fl) readable for ATS parsers
+\pdfgentounicode=1
+
+
+%| ::::::::: knobs (see the header)
+\newlength{\itemgap}    \setlength{\itemgap}{3pt}
+\newlength{\headgap}    \setlength{\headgap}{3.75pt}
+\newlength{\jobgap}     \setlength{\jobgap}{6pt}
+\newlength{\projectgap} \setlength{\projectgap}{4pt}
+\newcommand{\sectionsize}{\Large}
+
+
+%| ::::::::: headings
+\titleformat{\section}{\sectionsize\scshape\raggedright}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{9pt}{8pt}
+
+
+%| ::::::::: page style, no header, no page numbers
+\pagestyle{empty}
+
+
+%| ::::::::: other packages for formatting
+\RequirePackage{color}
+\RequirePackage{graphicx}
+\usepackage[usenames,dvipsnames]{xcolor}
+
+
+%| ::::::::: page geometry
+\usepackage{geometry}
+\geometry{
+    letterpaper,
+    left     = 0.5in,
+    right    = 0.5in,
+    top      = 0.5in,
+    bottom   = 0.5in,
+    includefoot,
+    headsep  = 0in,
+    footskip = 0.25in,
+    includehead = false,
+    headheight  = 0pt
+    }
+
+
+%| ::::::::: centered version of 'X' col. type
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+
+%| ::::::::: to prevent spillover of tabular into next pages
+\usepackage{supertabular}
+\newlength{\fullcollw}
+\setlength{\fullcollw}{0.47\textwidth}
+
+
+%| ::::::::: hyperlinks
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks= true,          % Removes bounding box
+    allcolors = black,         % Color of internal links (sections, pages, etc.)
+    }
+
+
+%| ::::::::: job listing environments
+\newenvironment{jobshort}[2]
+    {
+    \begin{tabularx}{\linewidth}{@{}l X r@{}}
+    \textbf{#1} & \hfill &  #2 \\[\headgap]
+    \end{tabularx}
+    }
+    {
+    }
+
+\newenvironment{joblong}[2]
+    {
+    \begin{tabularx}{\linewidth}{@{}l X r@{}}
+    \textbf{#1} & \hfill &  #2 \\[\headgap]
+    \end{tabularx}
+    \begin{minipage}[t]{\linewidth}
+    \begin{itemize}[nosep,after=\strut, leftmargin=1em, itemsep=\itemgap,label=--]
+    }
+    {
+    \end{itemize}
+    \end{minipage}
+    }
+
+\newenvironment{jobList}[4] % #1=title, #2=institution, #3=place, #4=date range
+    {
+    \begin{tabularx}{\linewidth}{@{}l X r@{}}
+    \underline{\textbf{#1}, #2 [#3]} & \hfill & #4 \\[\headgap]
+    \end{tabularx}
+    \begin{itemize}[nosep,after=\strut, leftmargin=1em, itemsep=\itemgap,label=--]
+    }
+    {
+    \end{itemize}
+    \vspace{\jobgap}
+    }
+
+
+%| ::::::::: project listing (same look as jobList, no underline)
+\newenvironment{projectList}[3] % #1=title, #2=subtitle, #3=right-hand text (link / date)
+    {
+    \begin{tabularx}{\linewidth}{@{}l X r@{}}
+    \textbf{#1}\, \textit{#2} & \hfill & #3 \\[\headgap]
+    \end{tabularx}
+    \begin{itemize}[nosep,after=\strut, leftmargin=1em, itemsep=\itemgap,label=--]
+    }
+    {
+    \end{itemize}
+    \vspace{\projectgap}
+    }
+
+
+%| ::::::::: bullet-like listing
+\newcommand{\dr}[1]{\textbf{[}&\textbf{#1}&\textbf{]}}
+
+
+%| ::::::::: header block: name, city, links. Every resume uses the same one.
+\newcommand{\resumeheader}{%
+\begin{tabularx}{\linewidth}{@{}l X r@{}}
+{\LARGE Pedro Librado Uribe Reyes} & & {\small Monterrey, Mexico} \\[2pt]
+\multicolumn{3}{@{}l@{}}{\small
+  \href{https://pedrolib.dev}{\raisebox{-0.05\height}\faGlobe\ pedrolib.dev} \,|\,
+  \href{https://github.com/pedroolib}{\raisebox{-0.05\height}\faGithub\ pedroolib} \,|\,
+  \href{https://www.linkedin.com/in/pedro-librado}{\raisebox{-0.05\height}\faLinkedin\ pedro-librado} \,|\,
+  \href{mailto:libradouribe25@gmail.com}{\raisebox{-0.05\height}\faEnvelope\ libradouribe25@gmail.com} \,|\,
+  \href{tel:+526864158800}{\raisebox{-0.05\height}\faMobile\ +52 686 415 8800}
+} \\
+\end{tabularx}%
+}

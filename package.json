@@ -8,7 +8,7 @@
     "build": "astro build",
     "test": "node --test",
     "preview": "astro preview --host --port 4321",
-    "resume": "latexmk -pdf -cd -interaction=nonstopmode resume/PedroUribe-resume-1page.tex && cp resume/PedroUribe-resume-1page.pdf public/Pedro_Uribe_Resume.pdf"
+    "resume": "latexmk -pdf -cd -interaction=nonstopmode resume/PedroUribe-resume-1page.tex resume/PedroUribe-resume.tex && cp resume/PedroUribe-resume-1page.pdf public/Pedro_Uribe_Resume.pdf && cp resume/PedroUribe-resume.pdf public/Pedro_Uribe_CV.pdf"
   },
   "dependencies": {
     "astro": "^4.16.0",
