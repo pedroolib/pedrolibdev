@@ -5,11 +5,12 @@
 \input{style}
 
 % tuned to fit two pages (see the knobs in style.tex)
-\setlength{\itemgap}{1.5pt}
+\setlength{\itemgap}{1pt}
 \setlength{\headgap}{2pt}
 \setlength{\jobgap}{4pt}
 \setlength{\projectgap}{3pt}
-\titlespacing{\section}{0pt}{7pt}{5pt}
+\titlespacing{\section}{0pt}{6pt}{4pt}
+\renewcommand{\sectionsize}{\large}
 \geometry{top=0.4in, bottom=0.4in, ignorefoot}
 
 \begin{document}
@@ -105,23 +106,29 @@ Interests
 
 
 
+
+
+
+
 %| _______________________________________________
 %| ====================================== Projects
 \section{Projects}
 
 \begin{projectList}{\href{https://github.com/EMendezJ/humanoidHarness/tree/v2-robot-service}{humanoidHarness}}{-- LLM agents for humanoid manipulation (VantTec, 2026)}{\href{https://github.com/EMendezJ/humanoidHarness/tree/v2-robot-service}{github.com/EMendezJ/humanoidHarness}}
-  \item An LLM agent drives a Unitree G1 with BrainCo Revo2 hands (MuJoCo; real G1 in progress): it explores a task once and compiles it into a verified Python skill. Cups into a drawer: 8 min and US\$0.62 first run, 53 s and US\$0.10 with skills
+  \item An LLM agent drives a Unitree G1 with BrainCo Revo2 hands (MuJoCo; real G1 in progress): it explores a task once, then compiles a verified Python skill. Cups into a drawer: 8 min and US\$0.62 first run, 53 s and US\$0.10 with skills
   \item Built the object finder: depth clusters seed SAM 2.1 point prompts and each mask becomes a 3D grasp target; 3D error 0.1--0.6 cm vs.\ 0.3--0.9 cm from depth alone (12 sim scenes), 30 ms per mask on an RTX 5060
   \item Built the robot service that owns every safety limit (workspace, speed cap, collisions, operator switch), its MCP server, and a benchmark of models and agent harnesses on hidden seeds
 \end{projectList}
 
 \begin{projectList}{\href{https://pedrolib.dev/\#uribot}{Uribot}}{-- AI automation SaaS for small businesses (founder)}{\href{https://uribot.chat}{uribot.chat}}
-  \item Built and run a multi-tenant platform turning WhatsApp, Instagram and Messenger chats into quotes and bookings via LLM function calling, with human handoff; 2 active businesses, $\sim$500 messages/month (85\% by the bot), $\sim$US\$1,500 revenue
+  \item Built and run a multi-tenant platform turning WhatsApp, Instagram, Messenger chats into quotes and bookings via LLM function calling, with human handoff; 2 active businesses, $\sim$500 messages/month (85\% by the bot), $\sim$US\$1,500 revenue
   \item Self-managed stack: Python, Flask, PostgreSQL, Redis, Chatwoot, MinIO, Docker, Coolify, Traefik
 \end{projectList}
 
 \begin{projectList}{\href{https://pedrolib.dev/\#sentinelbox}{SentinelBox}}{-- edge-AI HVAC predictive maintenance}{\href{https://github.com/ayexxxd/SentinelBox}{github.com/ayexxxd/SentinelBox}}
-  \item Designed the electronics (INA219, MAX6675, MPU6500) and UART link to an ESP32 gateway running a 259-parameter neural network in plain C; 6 s average detection and 0\% false alarms in controlled tests
+  \item Designed the electronics (INA219, MAX6675, MPU6500) and gateway UART link: 6 s average detection in tests
+  \item Helped design its 259-parameter neural network in plain C (MLP 5--16--8--3): 100\% detection, 0.3\% false alarms
+  \item Built the 3D digital-twin dashboard (Next.js, Three.js): clickable HVAC units, live charts, and alert causes
 \end{projectList}
 
 \begin{projectList}{\href{https://pedrolib.dev/\#smart-tractor}{Smart Tractor}}{-- embedded systems and vision}{\href{https://github.com/pedroolib/JohnDeere-RLTractorModelation}{github.com/pedroolib/JohnDeere-RLTractorModelation}}
@@ -156,7 +163,16 @@ Interests
 %| _______________________________________________
 %| ================ Presentations
 \section{Presentations}
-\hangindent=1em\hangafter=1 Uribe, P. and O.~D. Martínez Blackaller (2023). \textit{High-performance processor design for artificial intelligence}. ENLACE Closing Conference, UC San Diego, La Jolla, USA (Aug.); UCSD-ENLACE-México Symposium, Tijuana, Mexico (Sept., invited speaker).
+\hangindent=1em\hangafter=1 Uribe, P. and O.~D. Martínez Blackaller (2023). \textit{High-performance processor design for artificial intelligence}. ENLACE Closing Conference, UC San Diego (Aug.); invited speaker, UCSD-ENLACE-México Symposium, Tijuana (Sept.).
+
+
+
+
+
+
+
+
+
 
 
 
@@ -164,15 +180,9 @@ Interests
 %| ==================================== Other Work
 \section{Leadership and Volunteering}
 \begin{tabularx}{\linewidth}{@{}c@{}c@{}c@{\hspace{0.75em}}X@{}}
-\dr{Feb - Jun 2026} & Robotics education volunteer, SMALC: taught robotics to a class of 25 children \\
-\dr{Aug - Dec 2025} & FTC software mentor, Botbusters: led software for 4 teams of $\sim$4 students each \\
+\dr{2025 - 2026} & FTC software mentor, Botbusters (4 teams); robotics teacher, SMALC (class of 25 children) \\
 \dr{2023 - 2024} & Volunteer, Mexicali: robot STEM booth at Intuitive race; activities at 3 children's homes \\
 \end{tabularx}
-
-
-
-
-
 
 
 
