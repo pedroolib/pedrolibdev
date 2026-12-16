@@ -84,6 +84,10 @@ const resumeIndex = [
   { slug: 'innobotics', section: 'experience', title: 'Captain and Software Lead @ Innobotics FRC Team 6694', meta: 'Mexicali, MX · Feb 2022 – Jan 2025', modal: 'project-6', img: innoField,
     imgAlt: 'FRC Team 6694 robot on the CRESCENDO field, lined up at the speaker',
     proof: 'Grew from mechanics to captain. Owned the Java/WPILib robot code: 7 subsystems, autonomous routines, PID + feedforward control.' },
+  { slug: 'humanoidharness', section: 'projects', title: 'humanoidHarness', sub: 'LLM agents for humanoid manipulation', meta: 'VantTec humanoid team · 2026', modal: 'project-7',
+    video: '/playground/humanoidharness/humanoid-demo.mp4', poster: '/playground/humanoidharness/poster.jpg', videoW: 960, videoH: 720,
+    imgAlt: 'Demo video, sped up: in a MuJoCo simulation, the Unitree G1 humanoid opens a drawer on the table, puts a red cup and a blue cup inside, and closes it',
+    proof: 'An LLM agent drives a Unitree G1 with BrainCo Revo2 hands. It explores a task once, then reuses it as code: 8 min and US$0.62 the first time, 53 s and US$0.10 the second.' },
   { slug: 'uribot', section: 'projects', title: 'Uribot', sub: 'AI automation SaaS for small businesses', meta: 'Founder · 2025 – Present', modal: 'project-2', img: uribotQuote,
     video: '/projects/uribot/oil-change-card.mp4', poster: '/projects/uribot/oil-change-card-poster.jpg', videoW: 640, videoH: 640,
     imgAlt: 'Animated Uribot WhatsApp chat: a customer asks for an oil-change quote for a 2013 Escape, gets synthetic and semi-synthetic prices, and books an appointment for the next morning',
@@ -128,6 +132,13 @@ const skills = [
 ];
 
 const work = [
+  {
+    id: 'project-7',
+    year: '26',
+    title: 'humanoidHarness — LLM agents for humanoid manipulation',
+    stack: 'Python, Claude API, MCP, MuJoCo, SAM 2.1, Pinocchio IK, ZMQ, Unitree SDK2 (DDS), Intel RealSense D435i, NVIDIA Jetson',
+    team: 'VantTec humanoid team. I built the robot service, its MCP server, the object finder, the skill trust rules and the benchmark.',
+  },
   {
     id: 'project-1',
     year: '25—Now',
@@ -176,16 +187,6 @@ const work = [
 ];
 
 const playground = [
-  {
-    title: 'humanoidHarness — Unitree G1, LLM agents, MCP, MuJoCo',
-    desc: 'A VantTec team project: an LLM agent drives a Unitree G1 humanoid with BrainCo Revo2 hands. The agent explores a new task once, then compiles the steps that worked into a Python skill that runs with no AI. In simulation, storing two cups in a drawer took 8 min and US$0.62 the first time, and 53 s and US$0.10 the second. I built the robot service that owns every safety limit, its MCP server, the rules for when a skill earns trust, and a benchmark that compares models and agent harnesses.',
-    poster: '/playground/humanoidharness/poster.jpg',
-    video: '/playground/humanoidharness/humanoid-demo.mp4',
-    videoW: 960,
-    videoH: 720,
-    videoAlt: 'Demo video, sped up: in a MuJoCo simulation, the Unitree G1 humanoid opens a drawer on the table, puts a red cup and a blue cup inside, and closes it',
-    repo: 'https://github.com/EMendezJ/humanoidHarness/tree/v2-robot-service',
-  },
   {
     title: 'AgroZumo — FreeRTOS SMP, CAN, Raspberry Pi Pico',
     desc: 'A four-student team project for an embedded systems course. A Zumo 2040 scale tractor gets its pose from a ceiling camera through a Pico 2 W and a 500 kbps CAN bus, and takes audio tone commands. With FreeRTOS SMP on both chips, it finishes the 14-waypoint lap in 26 s, down from 36 s. I wrote the firmware for both boards, the audio detector, and the PC tools.',
@@ -369,7 +370,9 @@ const discs = [
               an AI automation platform for small businesses.
             </p>
             <p class="mt-4 max-w-[60ch] text-body leading-[1.75] text-muted md:text-body-sm">
-              I’m looking for an <span class="text-fg">internship or research stay in robotics or AI hardware</span>.
+              I want AI to leave the computer and work in the real world, on hardware that is small, cheap and efficient enough for everyone.
+              I’m looking for a <span class="text-fg">research stay or internship</span> in <span class="text-fg">hardware for AI</span>,
+              <span class="text-fg">brain–computer interfaces</span>, or <span class="text-fg">humanoid robots with LLMs and VLMs</span>.
               I graduate in June 2028 and live in Monterrey, Nuevo León, México.
               Before Tec, I earned the <span class="text-fg">IB Diploma</span> at CETYS Preparatoria in Mexicali.
             </p>
@@ -1472,6 +1475,80 @@ const discs = [
               <p class="flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-4 text-muted">
                 <a class="underline hover:text-fg" href="https://github.com/vanttec/visionsystemx" target="_blank" rel="noopener noreferrer">Explore the visionsystemx repository ↗</a>
                 <a class="underline hover:text-fg" href="https://github.com/vanttec/vanttec_usv" target="_blank" rel="noopener noreferrer">Explore the vanttec_usv repository ↗</a>
+              </p>
+            </>
+          ) : item.id === 'project-7' ? (
+            <>
+              <section aria-labelledby="humanoid-intro">
+                <p id="humanoid-intro" class="mb-2 text-dim">VantTec humanoid team, Tecnológico de Monterrey — 2026</p>
+                <p class="text-muted">humanoidHarness lets an LLM agent do pick-and-place with a Unitree G1 humanoid and two five-finger BrainCo Revo2 hands. The agent sees through the head camera and decides what to take and where to leave it. Local code decides how the arms move. It runs in a MuJoCo simulation, and the move to the real G1 is in progress.</p>
+              </section>
+
+              <figure>
+                <video
+                  class="h-auto w-full border border-line"
+                  src="/projects/humanoidharness/clear-table-demo.mp4"
+                  poster="/projects/humanoidharness/clear-table-demo-poster.jpg"
+                  width="1280"
+                  height="720"
+                  controls
+                  data-panel-autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  aria-label="Simulation at real speed: the G1 gets the task to store only the cylinders in the blue tray, one in each hand. The agent leaves the yellow box and the orange ball, picks the red cylinder with the left hand and the green one with the right, and places both in the tray. A panel below shows its reasoning and every tool call."
+                ></video>
+                <figcaption class="text-dim">“Store only the cylinders in the blue tray, one in each hand.” The agent leaves the box and the ball, and grips both cylinders from the side. 3 API calls, about US$0.10. The panel shows its reasoning and each tool result (the tool log is in Spanish).</figcaption>
+              </figure>
+
+              <section>
+                <h3 class="font-bold text-fg">Explore once, then run as code</h3>
+                <p class="text-muted">An LLM is slow and costs money on every call. So the agent explores a new task only once. When a run works, it compiles the steps into a Python skill that runs with no AI. The next time, the robot runs the skill, and each step checks that it really happened.</p>
+                <p class="text-muted">Storing two cups in a drawer took 8 minutes and US$0.62 the first time. With the compiled skill, it took 53 seconds and US$0.10. I treat a skill like a cache: it earns trust from runs that an agent confirmed, and it loses trust when it fails.</p>
+              </section>
+
+              <figure>
+                <video
+                  class="h-auto w-full border border-line"
+                  src="/playground/humanoidharness/humanoid-demo.mp4"
+                  poster="/playground/humanoidharness/poster.jpg"
+                  width="960"
+                  height="720"
+                  controls
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  aria-label="Demo video, sped up: in a MuJoCo simulation, the Unitree G1 humanoid opens a drawer on the table, puts a red cup and a blue cup inside, and closes it"
+                ></video>
+                <figcaption class="text-dim">The drawer task, sped up: open the drawer, store the red and the blue cup, close it.</figcaption>
+              </figure>
+
+              <section>
+                <h3 class="font-bold text-fg">From a pixel to a grasp</h3>
+                <p class="text-muted">The agent points at a pixel in the camera image. SAM 2.1 cuts out the object at that pixel, and the depth camera turns the mask into a 3D object with a center, radius and height. Then inverse kinematics plans the whole arm path before the arm moves. Every plan is checked for collisions with the robot body and with a height map of the table.</p>
+                <p class="text-muted">I built this object finder. Depth clusters give SAM 2.1 its point prompts, and each mask becomes a 3D grasp target. Over 12 simulated scenes, the 3D error was 0.1 to 0.6 cm, against 0.3 to 0.9 cm from depth alone. Each mask takes 30 ms on an RTX 5060.</p>
+              </section>
+
+              <section>
+                <h3 class="font-bold text-fg">Safety lives in the robot service</h3>
+                <p class="text-muted">No agent talks to the robot directly. The robot service is the only process that sends commands. It owns every safety limit: the workspace box, the speed cap, collision checks and the operator switch. It checks the arguments of every call and logs it. An agent asks for tools through its MCP server, so any MCP agent can drive the robot, and none of them can change the limits.</p>
+              </section>
+
+              <section>
+                <h3 class="font-bold text-fg">Comparing models</h3>
+                <p class="text-muted">I built a benchmark for skill compiling. Each agent gets the same task and tools, explores in simulation and writes its skill. Then the benchmark tests that skill on random scenes the agent never saw. It compares models and agent harnesses by success, cost and time, so the team picks the robot’s agent with numbers.</p>
+              </section>
+
+              <section>
+                <h3 class="font-bold text-fg">My role</h3>
+                <p class="text-muted">I built the robot service with its safety limits, its MCP server, the object finder, the rules for when a skill earns trust, and the benchmark. The simulation is kinematic: it tests perception, planning and the agent’s decisions, not the physics of the grip. That is why the real G1 is the next step.</p>
+                <p class="case-meta">Team: <span>{item.team}</span></p>
+              </section>
+
+              <p class="border-t border-line pt-4 text-muted">
+                <a class="underline hover:text-fg" href="https://github.com/EMendezJ/humanoidHarness/tree/v2-robot-service" target="_blank" rel="noopener noreferrer">Explore the humanoidHarness repository ↗</a>
               </p>
             </>
           ) : null}
