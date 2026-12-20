@@ -1,6 +1,8 @@
 ---
 // Presentation page for the SURAIERA interview video (Dec 2026). Not linked from the site,
 // noindex, and left out of the sitemap. Arrow keys or Space step through each section.
+// It reuses the site's look: the netherite tile, Monocraft and Miracode, gray text with
+// white key words, bevelled item slots for media, and advancement toasts.
 import '../styles.css';
 import Image from '../components/Image.astro';
 import me from '../assets/intro/me.jpg';
@@ -9,6 +11,15 @@ import shapeStage from '../assets/projects/shapedetection/stage-title.jpeg';
 import senDevice from '../assets/projects/sentinelbox/device-rooftop.webp';
 
 const v = (name: string) => ({ src: `/talk/${name}.mp4`, poster: `/talk/${name}.jpg` });
+
+const fits = [
+  { topic: 'Drones', proof: 'Perception on an autonomous vehicle', from: 'VantTec', tier: 'challenge', icon: 'oak-boat' },
+  { topic: 'Computer vision', proof: 'YOLO and LiDAR fusion on a Jetson', from: 'VantTec', tier: 'skill', icon: 'eye-of-ender' },
+  { topic: 'Ground sensors', proof: 'A neural network on an ESP32', from: 'SentinelBox', tier: 'goal', icon: 'redstone-comparator' },
+  { topic: 'Robotic simulation', proof: 'Gazebo for the boat, MuJoCo for the G1', from: 'VantTec · humanoidHarness', tier: 'skill', icon: 'command-block' },
+  { topic: 'Efficiency at scale', proof: '8× smaller weights, same accuracy', from: 'UC San Diego', tier: 'goal', icon: 'redstone-dust' },
+  { topic: 'Young company', proof: 'I already build a product with customers', from: 'Uribot', tier: 'help', icon: 'emerald' },
+];
 ---
 
 <!doctype html>
@@ -20,375 +31,390 @@ const v = (name: string) => ({ src: `/talk/${name}.mp4`, poster: `/talk/${name}.
     <meta name="theme-color" content="#000000" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Pedro Uribe — AI in the field</title>
+    <title>Pedro Librado Uribe Reyes — SURAIERA</title>
   </head>
-  <body class="talk">
-    <div class="talk-progress" aria-hidden="true"><div class="talk-progress-fill"></div></div>
+  <body class="talk bg-ink text-fg">
+    <div id="scroll-progress" aria-hidden="true"><div id="scroll-progress-fill"></div></div>
 
-    <!-- 1. Opening -->
+    <!-- 1. Opening: the same header as the home page -->
     <section class="slide" id="s-open" data-steps="1">
-      <div class="stage mosaic">
-        <video src={v('vt-fusion').src} poster={v('vt-fusion').poster} muted loop playsinline preload="auto" data-always></video>
-        <video src={v('hh-drawer').src} poster={v('hh-drawer').poster} muted loop playsinline preload="auto" data-always></video>
-        <video src={v('sb-demo').src} poster={v('sb-demo').poster} muted loop playsinline preload="auto" data-always></video>
-        <video src={v('ub-demo').src} poster={v('ub-demo').poster} muted loop playsinline preload="auto" data-always></video>
+      <div class="figcol">
+        <div class="mosaic">
+          <video class="slot" data-src={v('mo-fusion').src} poster={v('mo-fusion').poster} muted loop playsinline preload="none" data-always></video>
+          <video class="slot" data-src={v('mo-humanoid').src} poster={v('mo-humanoid').poster} muted loop playsinline preload="none" data-always></video>
+          <video class="slot" data-src={v('mo-sentinel').src} poster={v('mo-sentinel').poster} muted loop playsinline preload="none" data-always></video>
+          <video class="slot" data-src={v('mo-uribot').src} poster={v('mo-uribot').poster} muted loop playsinline preload="none" data-always></video>
+        </div>
       </div>
       <div class="panel">
-        <div class="who">
-          <Image src={me} alt="Portrait of Pedro Uribe" class="who-photo" loading="eager" />
-          <div>
-            <p class="eyebrow">Pedro Uribe</p>
-            <p class="meta">Robotics and Digital Systems Engineering<br />Tec de Monterrey</p>
-          </div>
-        </div>
-        <h1 class="thesis">I put AI on real machines that must <em>see and decide in the field</em>, with limited power.</h1>
-        <p class="lede">Early wildfire detection needs exactly that. Five projects:</p>
+        <Image src={me} alt="Pedro Librado Uribe Reyes" class="intro-img who-photo border border-line" loading="eager" />
+        <h1 class="title">Pedro Librado Uribe Reyes</h1>
+        <p class="lede">
+          Robotics and Digital Systems undergraduate at <span class="text-fg">Tecnológico de Monterrey</span>.
+          I put AI on <span class="text-fg">real machines that must see and decide in the field</span>, with limited power.
+          Early wildfire detection needs exactly that.
+        </p>
         <ol class="agenda">
-          <li><span>01</span>VantTec <b>Vision on an autonomous boat</b></li>
-          <li><span>02</span>SentinelBox <b>Early detection with field sensors</b></li>
-          <li><span>03</span>UC San Diego <b>Efficient AI for hardware</b></li>
-          <li><span>04</span>humanoidHarness <b>A robot that gets cheaper</b></li>
-          <li><span>05</span>Uribot <b>My own startup</b></li>
+          <li><span>01</span><b>VantTec</b>Vision on an autonomous boat</li>
+          <li><span>02</span><b>SentinelBox</b>Early detection with field sensors</li>
+          <li><span>03</span><b>UC San Diego</b>Efficient AI for hardware</li>
+          <li><span>04</span><b>humanoidHarness</b>A robot that gets cheaper</li>
+          <li><span>05</span><b>Uribot</b>My own startup</li>
         </ol>
       </div>
     </section>
 
     <!-- 2. VantTec -->
     <section class="slide" id="s-vanttec" data-steps="4">
-      <div class="stage">
-        <figure class="media media-fit" data-step="0">
-          <video src={v('vt-camera').src} poster={v('vt-camera').poster} muted loop playsinline preload="auto"></video>
-          <figcaption><span class="tag">Camera</span>YOLO on every frame</figcaption>
-        </figure>
-        <figure class="media" data-step="1">
-          <video src={v('vt-lidar').src} poster={v('vt-lidar').poster} muted loop playsinline preload="auto"></video>
-          <figcaption><span class="tag">LiDAR</span>Velodyne VLP-16 · 16 rings · 10 Hz</figcaption>
-        </figure>
-        <figure class="media media-fit" data-step="2">
-          <video src={v('vt-fusion').src} poster={v('vt-fusion').poster} muted loop playsinline preload="auto"></video>
-          <figcaption><span class="tag hot">Fusion</span>LiDAR points inside each box give the distance</figcaption>
-        </figure>
-        <figure class="media media-fit" data-step="3">
-          <video src={v('vt-latency').src} poster={v('vt-latency').poster} muted loop playsinline preload="auto"></video>
-          <figcaption><span class="tag">Motion</span>Each scan shifted to the moment of the photo</figcaption>
-        </figure>
+      <div class="figcol">
+        <div class="stage slot">
+          <figure class="media media-fit" data-step="0">
+            <video data-src={v('vt-camera').src} poster={v('vt-camera').poster} muted loop playsinline preload="none"></video>
+            <figcaption><span>Fig. 01</span>Camera: YOLO runs on every frame.</figcaption>
+          </figure>
+          <figure class="media" data-step="1">
+            <video data-src={v('vt-lidar').src} poster={v('vt-lidar').poster} muted loop playsinline preload="none"></video>
+            <figcaption><span>Fig. 02</span>LiDAR: Velodyne VLP-16, 16 rings at 10 Hz.</figcaption>
+          </figure>
+          <figure class="media media-fit" data-step="2">
+            <video data-src={v('vt-fusion').src} poster={v('vt-fusion').poster} muted loop playsinline preload="none"></video>
+            <figcaption><span>Fig. 03</span>Fusion: the LiDAR points inside each box give its distance.</figcaption>
+          </figure>
+          <figure class="media media-fit" data-step="3">
+            <video data-src={v('vt-latency').src} poster={v('vt-latency').poster} muted loop playsinline preload="none"></video>
+            <figcaption><span>Fig. 04</span>Motion: each scan is shifted to the moment of the photo.</figcaption>
+          </figure>
+        </div>
       </div>
       <div class="panel">
-        <p class="eyebrow"><span class="num">01</span> VantTec · Perception lead</p>
-        <h2>Vision on an autonomous boat</h2>
-        <ul class="beats">
-          <li data-beat="0"><b>The camera says what.</b> A YOLO model finds eight classes of buoys and markers.</li>
-          <li data-beat="1"><b>The LiDAR says where.</b> A laser sensor measures distance in 3D.</li>
-          <li data-beat="2"><b>Fusion says both.</b> Live on the NVIDIA Jetson, with TensorRT: <span class="hl">4.3 m</span> measured, 4.26 m by tape.</li>
-          <li data-beat="3"><b>The boat moves.</b> I compensate latency and motion, so the points stay on the buoy in a turn.</li>
-        </ul>
-        <p class="fits"><span>For SURAIERA</span>Drones · Computer vision · Robotic simulation</p>
+        <p class="meta">Tecnológico de Monterrey · 2025 – Present</p>
+        <p class="num">01</p>
+        <h2>USV Perception Lead @ VantTec</h2>
+        <div class="beats">
+          <p data-beat="0"><strong>The camera says what.</strong> A YOLO model finds eight classes of buoys and markers.</p>
+          <p data-beat="1"><strong>The LiDAR says where.</strong> A laser sensor measures distance in 3D.</p>
+          <p data-beat="2"><strong>Fusion says both.</strong> Live on the NVIDIA Jetson with TensorRT: <strong>4.3 m</strong> measured, 4.26 m by tape.</p>
+          <p data-beat="3"><strong>The boat moves.</strong> I compensate latency and motion, so the points stay on the buoy in a turn.</p>
+        </div>
+        <div class="fits"><p>Fits SURAIERA</p><ul><li class="mc-tag">Drones</li><li class="mc-tag">Computer vision</li><li class="mc-tag">Robotic simulation</li></ul></div>
       </div>
     </section>
 
     <!-- 3. SentinelBox -->
     <section class="slide" id="s-sentinel" data-steps="2">
-      <div class="stage">
-        <figure class="media media-portrait" data-step="0">
-          <video class="blur-bg" src={v('sb-demo').src} muted loop playsinline preload="auto" aria-hidden="true" data-mirror></video>
-          <video src={v('sb-demo').src} poster={v('sb-demo').poster} muted loop playsinline preload="auto"></video>
-          <figcaption><span class="tag hot">Live demo</span>Health drops before the failure</figcaption>
-        </figure>
-        <figure class="media media-pipe" data-step="1">
-          <Image src={senDevice} alt="" class="pipe-bg" loading="eager" />
-          <ol class="pipe" aria-label="SentinelBox pipeline">
-            <li><span class="pipe-k">Sense</span><b>Temperature, current, vibration</b><small>Sensors on the unit</small></li>
-            <li class="hot"><span class="pipe-k">Decide</span><b>Neural network on an ESP32</b><small>259 parameters · plain C · no cloud</small></li>
-            <li><span class="pipe-k">Alert</span><b>Health score and cause</b><small>Before the failure happens</small></li>
-          </ol>
-          <figcaption><span class="tag">Edge</span>The device on the rooftop runs the model itself</figcaption>
-        </figure>
+      <div class="figcol">
+        <div class="stage slot">
+          <figure class="media media-fit" data-step="0">
+            <video data-src={v('sb-demo').src} poster={v('sb-demo').poster} muted loop playsinline preload="none"></video>
+            <figcaption><span>Fig. 05</span>Live demo: the health score drops before the failure.</figcaption>
+          </figure>
+          <figure class="media media-pipe" data-step="1">
+            <Image src={senDevice} alt="" class="pipe-bg" loading="eager" />
+            <ol class="pipe" aria-label="SentinelBox pipeline">
+              <li class="mc-toast mc-toast--skill">
+                <span class="mc-toast-icon" aria-hidden="true"><img src="/items/redstone-comparator.png" alt="" width="32" height="32" /></span>
+                <div><p class="mc-toast-result">Sense</p><p class="pipe-what">Temperature, current and vibration on each unit</p></div>
+              </li>
+              <li class="mc-toast mc-toast--goal">
+                <span class="mc-toast-icon" aria-hidden="true"><img src="/items/redstone-dust.png" alt="" width="32" height="32" /></span>
+                <div><p class="mc-toast-result">Decide</p><p class="pipe-what">A 259-parameter neural network on the ESP32, in plain C, with no cloud</p></div>
+              </li>
+              <li class="mc-toast mc-toast--challenge">
+                <span class="mc-toast-icon" aria-hidden="true"><img src="/items/carrier.png" alt="" width="32" height="32" /></span>
+                <div><p class="mc-toast-result">Alert</p><p class="pipe-what">A health score and its cause, before the failure</p></div>
+              </li>
+            </ol>
+            <figcaption><span>Fig. 06</span>The device on the rooftop runs the model itself.</figcaption>
+          </figure>
+        </div>
       </div>
       <div class="panel">
-        <p class="eyebrow"><span class="num">02</span> SentinelBox · 1st place, Carrier hackathon 2026</p>
-        <h2>Early detection with field sensors</h2>
-        <ul class="beats">
-          <li data-beat="0"><b>Predictive maintenance for air conditioners.</b> Temperature, current and vibration sensors watch each unit.</li>
-          <li data-beat="1"><b>A neural network on an ESP32.</b> <span class="hl">259 parameters</span> in plain C. It finds the early signal and alerts before the failure.</li>
-        </ul>
-        <p class="fits"><span>For SURAIERA</span>Ground sensors · Early detection · AI at the edge</p>
+        <p class="meta">Electronics and firmware · 2026</p>
+        <p class="num">02</p>
+        <h2>SentinelBox</h2>
+        <p class="sub">Edge-AI predictive maintenance · 1st place, Carrier Keep It Cool Hackathon</p>
+        <div class="beats">
+          <p data-beat="0"><strong>Early detection for air conditioners.</strong> Sensors watch each unit, and a dashboard shows its health.</p>
+          <p data-beat="1"><strong>A neural network on an ESP32.</strong> 259 parameters in plain C. It finds the early signal and alerts before the failure.</p>
+        </div>
+        <div class="fits"><p>Fits SURAIERA</p><ul><li class="mc-tag">Ground sensors</li><li class="mc-tag">Early detection</li><li class="mc-tag">AI at the edge</li></ul></div>
       </div>
     </section>
 
     <!-- 4. UC San Diego -->
     <section class="slide" id="s-ucsd" data-steps="2">
-      <div class="stage">
-        <figure class="media photo-pair" data-step="0">
-          <Image src={shapeZynq} alt="Xilinx ZYNQ development board" loading="eager" />
-          <Image src={shapeStage} alt="Closing presentation at UC San Diego, Jacobs School of Engineering" loading="eager" />
-          <figcaption><span class="tag">VLSI lab</span>Target: a Xilinx ZYNQ chip</figcaption>
-        </figure>
-        <figure class="media quant" data-step="1" aria-label="Animation: 256 classifier weights stored as 32-bit floats snap to 16 levels of 4-bit integers">
-          <div class="quant-grid" id="quant-grid"></div>
-          <div class="quant-side">
-            <p class="quant-mode"><span id="quant-bits">32</span>-bit weights</p>
-            <div class="bitrow" id="bitrow"></div>
-            <dl class="quant-stats">
-              <div><dt>Memory per weight</dt><dd id="quant-mem">32 bits</dd></div>
-              <div><dt>Accuracy, 3,000 test images</dt><dd id="quant-acc">98.77%</dd></div>
-            </dl>
-          </div>
-          <figcaption><span class="tag hot">Quantization</span>The 256 weights of the 16×16 classifier</figcaption>
-        </figure>
+      <div class="figcol">
+        <div class="stage slot">
+          <figure class="media photo-pair" data-step="0">
+            <Image src={shapeZynq} alt="Xilinx ZYNQ development board" class="intro-img" loading="eager" />
+            <Image src={shapeStage} alt="Closing presentation at UC San Diego, Jacobs School of Engineering" class="intro-img" loading="eager" />
+            <figcaption><span>Fig. 07</span>The Xilinx ZYNQ board, and the closing talk at UC San Diego.</figcaption>
+          </figure>
+          <figure class="media quant" data-step="1" aria-label="Animation: the 256 weights of the 16×16 classifier change from 32-bit floats to 4-bit integers">
+            <div class="quant-grid" id="quant-grid"></div>
+            <div class="quant-side">
+              <p class="quant-mode"><span id="quant-bits">32</span>-bit weights</p>
+              <div class="bitrow" id="bitrow" aria-hidden="true"></div>
+              <dl class="quant-stats">
+                <div class="mc-tag"><dt>Memory per weight</dt><dd id="quant-mem">32 bits</dd></div>
+                <div class="mc-tag"><dt>Accuracy, 3,000 images</dt><dd id="quant-acc">98.77%</dd></div>
+              </dl>
+            </div>
+            <figcaption><span>Fig. 08</span>The 256 weights of the 16×16 classifier, as floats and as 4-bit integers.</figcaption>
+          </figure>
+        </div>
       </div>
       <div class="panel">
-        <p class="eyebrow"><span class="num">03</span> UC San Diego · Research intern, 2023</p>
-        <h2>Efficient AI for hardware</h2>
-        <ul class="beats">
-          <li data-beat="0"><b>A real-time image classifier</b> on a webcam, designed for a chip, not for a laptop.</li>
-          <li data-beat="1"><b>4 bits instead of 32</b> for each weight: <span class="hl">8× less memory</span>. Accuracy went from 98.77% to 98.37%.</li>
-        </ul>
-        <p class="fits"><span>For SURAIERA</span>Efficiency at large scale · Cheaper hardware, more sensors</p>
+        <p class="meta">VLSI Information Processing Lab · Jun 2023 – Aug 2023</p>
+        <p class="num">03</p>
+        <h2>Research Intern @ UC San Diego</h2>
+        <div class="beats">
+          <p data-beat="0"><strong>A real-time image classifier</strong> on a webcam, designed for a chip, not for a laptop.</p>
+          <p data-beat="1"><strong>4 bits instead of 32</strong> for each weight: <strong>8× less memory</strong>. Accuracy went from 98.77% to 98.37%.</p>
+        </div>
+        <div class="fits"><p>Fits SURAIERA</p><ul><li class="mc-tag">Efficiency at large scale</li><li class="mc-tag">Cheaper hardware</li></ul></div>
       </div>
     </section>
 
     <!-- 5. humanoidHarness -->
     <section class="slide" id="s-humanoid" data-steps="2">
-      <div class="stage">
-        <figure class="media media-fit" data-step="0">
-          <video src={v('hh-agent').src} poster={v('hh-agent').poster} muted loop playsinline preload="auto"></video>
-          <figcaption><span class="tag">2× speed</span>The LLM looks through the camera, plans and acts</figcaption>
-        </figure>
-        <figure class="media media-fit" data-step="1">
-          <video src={v('hh-drawer').src} poster={v('hh-drawer').poster} muted loop playsinline preload="auto"></video>
-          <div class="race" aria-label="First run: 8 minutes and 62 cents. Second run: 53 seconds and 10 cents.">
-            <div class="race-row"><span class="race-label">1st run · explores</span><span class="race-bar"><i style="--w:100%"></i></span><span class="race-val">8 min · $0.62</span></div>
-            <div class="race-row"><span class="race-label">2nd run · saved skill</span><span class="race-bar"><i class="hot" style="--w:11%"></i></span><span class="race-val hl">53 s · $0.10</span></div>
-          </div>
-          <figcaption><span class="tag">Sped up</span>Two cups into a drawer</figcaption>
-        </figure>
+      <div class="figcol">
+        <div class="stage slot">
+          <figure class="media media-fit" data-step="0">
+            <video data-src={v('hh-agent').src} poster={v('hh-agent').poster} muted loop playsinline preload="none"></video>
+            <figcaption><span>Fig. 09</span>At 2× speed: the agent looks through the camera, plans and acts.</figcaption>
+          </figure>
+          <figure class="media" data-step="1">
+            <video data-src={v('hh-drawer').src} poster={v('hh-drawer').poster} muted loop playsinline preload="none"></video>
+            <div class="race mc-toast" aria-label="First run: 8 minutes and 62 cents. Second run: 53 seconds and 10 cents.">
+              <div class="race-row"><span class="race-label">1st run, explores</span><span class="race-bar"><i style="--w:100%"></i></span><span class="race-val">8 min · $0.62</span></div>
+              <div class="race-row"><span class="race-label">2nd run, saved skill</span><span class="race-bar"><i class="fast" style="--w:11%"></i></span><span class="race-val text-fg">53 s · $0.10</span></div>
+            </div>
+            <figcaption><span>Fig. 10</span>Sped up: two cups into a drawer.</figcaption>
+          </figure>
+        </div>
       </div>
       <div class="panel">
-        <p class="eyebrow"><span class="num">04</span> humanoidHarness · Unitree G1</p>
-        <h2>A robot that gets cheaper every run</h2>
-        <ul class="beats">
-          <li data-beat="0"><b>An LLM controls a humanoid</b> with dexterous hands. It sees, plans and acts.</li>
-          <li data-beat="1"><b>It explores a task once,</b> then saves it as a Python skill that runs without AI: <span class="hl">9× faster, 6× cheaper</span>.</li>
-        </ul>
-        <p class="role">My part: the safety limits, the MCP server, SAM2 localization, the model benchmark.</p>
-        <p class="fits"><span>For SURAIERA</span>Robotic simulation · AI · Efficiency</p>
+        <p class="meta">VantTec humanoid team · 2026</p>
+        <p class="num">04</p>
+        <h2>humanoidHarness</h2>
+        <p class="sub">LLM agents for humanoid manipulation</p>
+        <div class="beats">
+          <p data-beat="0"><strong>An LLM controls a Unitree G1</strong> with dexterous hands. It sees, plans and acts.</p>
+          <p data-beat="1"><strong>It explores a task once,</strong> then saves it as a Python skill that runs without AI: <strong>9× faster, 6× cheaper</strong>.</p>
+        </div>
+        <p class="role">My part: the safety limits, the MCP server, SAM2 localization and the model benchmark.</p>
+        <div class="fits"><p>Fits SURAIERA</p><ul><li class="mc-tag">Robotic simulation</li><li class="mc-tag">Artificial intelligence</li></ul></div>
       </div>
     </section>
 
     <!-- 6. Uribot -->
     <section class="slide" id="s-uribot" data-steps="1">
-      <div class="stage">
-        <figure class="media media-square" data-step="0">
-          <video class="blur-bg" src={v('ub-demo').src} muted loop playsinline preload="auto" aria-hidden="true" data-mirror></video>
-          <video src={v('ub-demo').src} poster={v('ub-demo').poster} muted loop playsinline preload="auto"></video>
-          <figcaption><span class="tag">Real chat</span>A quote and a booking on WhatsApp</figcaption>
-        </figure>
+      <div class="figcol">
+        <div class="stage slot">
+          <figure class="media media-fit" data-step="0">
+            <video data-src={v('ub-demo').src} poster={v('ub-demo').poster} muted loop playsinline preload="none"></video>
+            <figcaption><span>Fig. 11</span>A real WhatsApp chat: a quote and a booking.</figcaption>
+          </figure>
+        </div>
       </div>
       <div class="panel">
-        <p class="eyebrow"><span class="num">05</span> Uribot · Founder</p>
-        <h2>My own startup</h2>
-        <ul class="beats">
-          <li data-beat="0"><b>An AI assistant for small businesses.</b> It answers WhatsApp, Instagram and Messenger, gives quotes and books appointments.</li>
-        </ul>
-        <div class="stats">
-          <div><b>2</b><span>businesses use it</span></div>
-          <div><b>~$1,500</b><span>US dollars in revenue</span></div>
-          <div><b>3</b><span>chat channels</span></div>
+        <p class="meta">Founder · 2025 – Present</p>
+        <p class="num">05</p>
+        <h2>Uribot</h2>
+        <p class="sub">AI automation SaaS for small businesses</p>
+        <div class="beats">
+          <p data-beat="0"><strong>It answers WhatsApp, Instagram and Messenger,</strong> gives quotes and books appointments. <strong>2</strong> businesses use it, with about <strong>US$1,500</strong> in revenue.</p>
         </div>
         <p class="role">Nobody gives you a finished problem. You talk to the customer, ship fast, and fix what breaks.</p>
-        <p class="fits"><span>For SURAIERA</span>A young company · Founder mindset</p>
+        <div class="fits"><p>Fits SURAIERA</p><ul><li class="mc-tag">A young company</li><li class="mc-tag">Founder mindset</li></ul></div>
       </div>
     </section>
 
     <!-- 7. Closing -->
     <section class="slide slide-close" id="s-close" data-steps="1">
       <div class="close">
-        <p class="eyebrow">What I bring to SURAIERA</p>
-        <div class="fitgrid">
-          <div><span>Drones</span><p>Perception on an autonomous vehicle</p><small>VantTec</small></div>
-          <div><span>Computer vision</span><p>YOLO and LiDAR fusion on a Jetson</p><small>VantTec</small></div>
-          <div><span>Ground sensors</span><p>A neural network on an ESP32</p><small>SentinelBox</small></div>
-          <div><span>Robotic simulation</span><p>Gazebo for the boat, MuJoCo for the G1</p><small>VantTec · humanoidHarness</small></div>
-          <div><span>Efficiency at scale</span><p>8× smaller weights, same accuracy</p><small>UC San Diego</small></div>
-          <div><span>Startup</span><p>I already build a product with customers</p><small>Uribot</small></div>
-        </div>
-        <p class="close-line">Wildfire detection only works if the system is <em>cheap enough to cover a whole forest</em>. That is what I want to learn in Japan.</p>
-        <p class="contact">pedrolib.dev · github.com/pedroolib</p>
+        <h2 class="title">What I bring to SURAIERA</h2>
+        <ul class="fitgrid">
+          {fits.map((f, i) => (
+            <li class:list={['mc-toast', `mc-toast--${f.tier}`]} style={`--i:${i}`}>
+              <span class="mc-toast-icon" aria-hidden="true"><img src={`/items/${f.icon}.png`} alt="" width="32" height="32" /></span>
+              <div class="min-w-0">
+                <p class="mc-toast-result">{f.topic}</p>
+                <p class="fit-proof">{f.proof}</p>
+                <p class="fit-from">{f.from}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p class="lede close-line">
+          Wildfire detection only works if the system is <span class="text-fg">cheap enough to cover a whole forest</span>.
+          Japan is very good at making a discovery efficient enough for daily life. <span class="text-fg">That is what I want to learn.</span>
+        </p>
+        <p class="links">
+          <span>pedrolib.dev</span><span aria-hidden="true" class="text-dim">·</span><span>github.com/pedroolib</span>
+        </p>
         <p class="thanks">Thank you.</p>
       </div>
     </section>
 
-    <nav class="talk-nav" aria-label="Sections">
-      <ol id="talk-dots"></ol>
-      <p class="talk-hint" id="talk-hint">← → or Space · H hides this</p>
+    <nav class="talk-nav" aria-label="Position">
+      <p id="talk-pos" class="tabular"></p>
+      <p class="talk-hint">← → or Space · H hides this</p>
     </nav>
 
     <style is:global>
+      /* The deck borrows the Minecraft window palette for slots, tags and toasts. */
       .talk {
-        --fire: #ff7a1f;
-        --fire-dim: rgba(255, 122, 31, 0.16);
-        background: #050505;
-        background-image: none;
-        color: #ececec;
+        --mc-fill: #242424;
+        --mc-hi: #3c3c3c;
+        --mc-shadow: #0c0c0c;
+        --mc-slot: #101010;
         font-family: 'Miracode', ui-monospace, monospace;
         overflow: hidden;
         height: 100dvh;
       }
-      body.talk::before { display: none; }
-      .talk em { font-style: normal; color: var(--fire); }
-      .talk .hl { color: var(--fire); }
-
-      .talk-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; }
-      .talk-progress-fill { height: 100%; background: var(--fire); transform-origin: left; transform: scaleX(0); transition: transform 500ms var(--ease-out); }
 
       .slide {
-        position: absolute; inset: 0;
-        display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-        gap: clamp(20px, 2.5vw, 44px);
-        padding: clamp(24px, 3.5vw, 56px) clamp(24px, 3.5vw, 56px) clamp(56px, 6vh, 72px);
+        position: absolute; inset: 0; z-index: 1;
+        display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center;
+        gap: clamp(28px, 3.5vw, 64px);
+        padding: clamp(28px, 4vh, 56px) clamp(28px, 3.5vw, 64px) clamp(56px, 7vh, 80px);
         opacity: 0; visibility: hidden;
-        transition: opacity 450ms var(--ease-out), visibility 0s 450ms;
+        transition: opacity var(--duration-reveal) var(--ease-out), visibility 0s var(--duration-reveal);
       }
-      .slide.is-active { opacity: 1; visibility: visible; transition: opacity 450ms var(--ease-out), visibility 0s; }
+      .slide.is-active { opacity: 1; visibility: visible; transition: opacity var(--duration-reveal) var(--ease-out), visibility 0s; }
 
-      .stage { position: relative; min-height: 0; border: 1px solid #1c1c1c; background: #000; overflow: hidden; border-radius: 6px; }
-      .media { position: absolute; inset: 0; margin: 0; opacity: 0; transform: scale(1.015); transition: opacity 420ms var(--ease-out), transform 700ms var(--ease-out); }
-      .media.is-on { opacity: 1; transform: none; }
+      /* Media sit in sunken item slots, like the figures in the case-study panels. */
+      .slot {
+        border: 3px solid;
+        border-color: var(--mc-shadow) var(--mc-hi) var(--mc-hi) var(--mc-shadow);
+        background-color: var(--mc-slot);
+      }
+      .figcol { height: 100%; min-height: 0; display: grid; }
+      .stage { position: relative; min-height: 0; overflow: hidden; }
+
+      .media { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity var(--duration-reveal) var(--ease-out); }
+      .media.is-on { opacity: 1; }
       .media > video, .media > img { width: 100%; height: 100%; object-fit: cover; display: block; }
-      .media-fit > video { object-fit: contain; }
-      .media-portrait > video:not(.blur-bg), .media-square > video:not(.blur-bg) { position: absolute; inset: 0; object-fit: contain; }
-      .blur-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(28px) brightness(0.35) saturate(1.2); transform: scale(1.15); }
       .media-fit > video:not(.blur-bg) { position: absolute; inset: 0; object-fit: contain; }
-      .media-pipe { display: grid; place-items: center; padding: 6%; }
-      .media-pipe > .pipe-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.28) saturate(0.8); }
-      .pipe { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; width: min(560px, 100%); counter-reset: p; }
-      .pipe li { position: relative; display: grid; gap: 6px; padding: 18px 20px; border: 1px solid #3a3a3a; border-radius: 6px; background: rgba(5, 5, 5, 0.78); backdrop-filter: blur(4px); opacity: 0; transform: translateY(10px); transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out); }
-      .pipe li:nth-child(2) { transition-delay: 350ms; } .pipe li:nth-child(3) { transition-delay: 700ms; }
-      .media.is-on .pipe li { opacity: 1; transform: none; }
-      .pipe li + li::before { content: ''; position: absolute; left: 50%; top: -23px; height: 22px; border-left: 2px dashed #555; }
-      .pipe li.hot { border-color: var(--fire); box-shadow: 0 0 0 1px var(--fire), 0 0 40px rgba(255, 122, 31, 0.18); }
-      .pipe-k { font-family: 'Monocraft', monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--fire); }
-      .pipe b { font-size: clamp(1.05rem, 1.4vw, 1.4rem); }
-      .pipe small { color: #9a9a9a; font-size: 0.9rem; }
+      .blur-bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: blur(32px) brightness(0.3); transform: scale(1.15); }
 
       .media figcaption {
-        position: absolute; left: 16px; bottom: 16px; z-index: 3;
-        display: flex; align-items: center; gap: 10px;
-        padding: 8px 12px; border-radius: 4px;
-        background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(6px);
-        font-size: 0.95rem; color: #e6e6e6;
+        position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
+        padding: 10px 14px;
+        background: rgba(0, 0, 0, 0.7);
+        color: var(--dim); font-size: 1.0625rem; line-height: 1.5;
       }
-      .tag { font-family: 'Monocraft', monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 3px 7px; border: 1px solid #555; border-radius: 3px; color: #cfcfcf; }
-      .tag.hot { border-color: var(--fire); color: var(--fire); }
+      .media figcaption span { color: var(--muted); margin-right: 1.25em; white-space: pre; }
 
-      .mosaic { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px; background: #050505; border: 0; }
-      .mosaic video { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; filter: saturate(1.05); }
+      .mosaic { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; min-height: 0; }
+      .mosaic video { width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block; }
 
-      .panel { display: flex; flex-direction: column; justify-content: center; gap: 20px; min-width: 0; }
-      .eyebrow { font-family: 'Monocraft', monospace; font-size: 0.85rem; letter-spacing: 0.04em; color: #9a9a9a; }
-      .eyebrow .num { color: var(--fire); margin-right: 8px; }
-      .panel h2 { font-family: 'Monocraft', monospace; font-weight: 700; font-size: clamp(1.6rem, 2.3vw, 2.4rem); line-height: 1.15; text-wrap: balance; }
-      .thesis { font-family: 'Monocraft', monospace; font-weight: 700; font-size: clamp(1.5rem, 2.2vw, 2.3rem); line-height: 1.25; text-wrap: balance; }
-      .lede, .meta { color: #a8a8a8; font-size: 1.05rem; line-height: 1.5; }
-      .meta { font-size: 0.9rem; }
-      .who { display: flex; align-items: center; gap: 16px; }
-      .who-photo { width: 72px; height: 72px; object-fit: cover; border-radius: 6px; image-rendering: auto; }
-      .who .eyebrow { color: #ececec; font-size: 1.05rem; }
+      /* Text column: the home page header and the case-study type. */
+      .panel { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+      .meta { color: var(--dim); font-size: 1rem; font-variant-numeric: tabular-nums; }
+      .num { color: var(--dim); font-size: 0.9375rem; letter-spacing: 0.08em; margin-bottom: -10px; }
+      .panel h2, .title { font-family: 'Monocraft', ui-monospace, monospace; font-weight: 400; color: var(--fg); font-size: clamp(2rem, 2.6vw, 2.75rem); line-height: 1.2; text-wrap: balance; }
+      .sub { color: var(--muted); font-size: 1.25rem; line-height: 1.5; margin-top: -6px; }
+      .lede { color: var(--muted); font-size: clamp(1.125rem, 1.3vw, 1.3125rem); line-height: 1.75; max-width: 60ch; }
+      .who-photo { width: 150px; height: auto; }
 
-      .agenda { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 1.05rem; }
-      .agenda li { display: grid; grid-template-columns: 2.4em 11.5em 1fr; align-items: baseline; color: #ececec; }
-      .agenda span { color: var(--fire); font-family: 'Monocraft', monospace; font-size: 0.85rem; }
-      .agenda b { font-weight: 400; color: #8f8f8f; }
+      .agenda { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 18px; }
+      .agenda li { display: grid; grid-template-columns: 2.5em 10.5em 1fr; color: var(--muted); font-size: clamp(1.0625rem, 1.2vw, 1.25rem); }
+      .agenda span { color: var(--dim); font-size: 0.8125rem; letter-spacing: 0.08em; }
+      .agenda b { font-weight: 400; color: var(--fg); }
 
-      .beats { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
-      .beats li { font-size: clamp(1rem, 1.15vw, 1.2rem); line-height: 1.5; color: #4a4a4a; transition: color 400ms var(--ease-out), transform 400ms var(--ease-out); padding-left: 14px; border-left: 2px solid #1e1e1e; }
-      .beats li b { font-weight: 700; }
-      .beats li.is-past { color: #8a8a8a; }
-      .beats li.is-now { color: #f2f2f2; border-left-color: var(--fire); }
-      .beats li:not(.is-now):not(.is-past) .hl { color: inherit; }
+      .beats { display: grid; gap: 14px; }
+      .beats p { color: var(--muted); font-size: clamp(1.1875rem, 1.45vw, 1.5rem); line-height: 1.65; opacity: 0.32; transition: opacity var(--duration-reveal) var(--ease-out); }
+      .beats p.is-past { opacity: 0.6; }
+      .beats p.is-now { opacity: 1; }
+      .beats strong, .role strong { color: var(--fg); font-weight: 400; }
+      .role { color: var(--dim); font-size: 1.0625rem; line-height: 1.6; border-top: 1px solid var(--line); padding-top: 14px; }
 
-      .role { font-size: 0.95rem; line-height: 1.5; color: #9a9a9a; }
-      .fits { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 0.9rem; color: var(--fire); padding: 10px 12px; background: var(--fire-dim); border-radius: 4px; }
-      .fits span { font-family: 'Monocraft', monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: #050505; background: var(--fire); padding: 3px 7px; border-radius: 3px; }
+      .fits > p { color: var(--dim); font-size: 0.875rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
+      .fits ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 
-      .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-      .stats div { border: 1px solid #222; border-radius: 4px; padding: 14px 12px; display: grid; gap: 4px; }
-      .stats b { font-family: 'Monocraft', monospace; font-size: clamp(1.3rem, 1.8vw, 1.9rem); color: var(--fire); font-variant-numeric: tabular-nums; }
-      .stats span { font-size: 0.8rem; color: #9a9a9a; }
+      .photo-pair { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3px; background: var(--mc-shadow); }
+      .photo-pair img { width: 100%; height: 100%; object-fit: cover; }
 
-      .photo-pair { display: grid; grid-template-columns: 1.15fr 1fr; gap: 6px; background: #050505; }
-      .photo-pair img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
+      .media-pipe { display: grid; place-items: center; padding: 6% 6% 9%; }
+      .media-pipe > .pipe-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.3); }
+      .pipe { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; width: min(760px, 100%); }
+      .pipe li { opacity: 0; transform: translateY(8px); transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out); }
+      .pipe li:nth-child(2) { transition-delay: 300ms; }
+      .pipe li:nth-child(3) { transition-delay: 600ms; }
+      .media.is-on .pipe li { opacity: 1; transform: none; }
+      .pipe-what { margin-top: 4px; color: var(--fg); font-size: 1.125rem; line-height: 1.5; }
 
-      .quant { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: clamp(20px, 3vw, 48px); padding: clamp(20px, 4%, 56px); background: #070707; }
-      .quant-grid { display: grid; grid-template-columns: repeat(16, 1fr); gap: 2px; width: min(52vh, 34vw); aspect-ratio: 1; }
-      .quant-grid i { border-radius: 1px; transition: background-color 500ms var(--ease-in-out); transition-delay: var(--d, 0ms); }
-      .quant-side { display: grid; gap: 22px; align-content: center; }
-      .quant-mode { font-family: 'Monocraft', monospace; font-size: clamp(1.4rem, 2vw, 2.2rem); }
-      .quant-mode span { color: var(--fire); font-variant-numeric: tabular-nums; }
+      .quant { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: clamp(24px, 3vw, 56px); padding: 5% 5% 9%; }
+      .quant-grid { display: grid; grid-template-columns: repeat(16, 1fr); gap: 2px; width: min(50vh, 30vw); aspect-ratio: 1; }
+      .quant-grid i { transition: background-color 500ms var(--ease-in-out); transition-delay: var(--d, 0ms); }
+      .quant-side { display: grid; gap: 24px; }
+      .quant-mode { font-family: 'Monocraft', ui-monospace, monospace; font-size: clamp(1.5rem, 2vw, 2.1rem); color: var(--fg); }
       .bitrow { display: grid; grid-template-columns: repeat(32, 1fr); gap: 3px; max-width: 520px; }
-      .bitrow i { height: 22px; background: #3a3a3a; border-radius: 2px; transition: opacity 400ms var(--ease-out), background-color 400ms var(--ease-out); transition-delay: var(--d, 0ms); }
-      .quant.is-q .bitrow i { opacity: 0.08; }
-      .quant.is-q .bitrow i:nth-child(-n + 4) { opacity: 1; background: var(--fire); }
-      .quant-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0; }
-      .quant-stats div { border: 1px solid #222; border-radius: 4px; padding: 12px; }
-      .quant-stats dt { font-size: 0.75rem; color: #8a8a8a; margin-bottom: 6px; }
-      .quant-stats dd { margin: 0; font-family: 'Monocraft', monospace; font-size: clamp(1.1rem, 1.5vw, 1.6rem); font-variant-numeric: tabular-nums; }
+      .bitrow i { height: 22px; background: #5a5a5a; transition: opacity 400ms var(--ease-out), background-color 400ms var(--ease-out); transition-delay: var(--d, 0ms); }
+      .quant.is-q .bitrow i { opacity: 0.12; }
+      .quant.is-q .bitrow i:nth-child(-n + 4) { opacity: 1; background: #e6e6e6; }
+      .quant-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; }
+      .quant-stats dt { color: var(--dim); font-size: 0.8125rem; margin-bottom: 6px; }
+      .quant-stats dd { margin: 0; font-family: 'Monocraft', ui-monospace, monospace; font-size: clamp(1.1rem, 1.5vw, 1.5rem); color: var(--fg); font-variant-numeric: tabular-nums; }
 
-      .race { position: absolute; z-index: 3; top: 16px; left: 16px; right: 16px; display: grid; gap: 8px; padding: 14px 16px; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(6px); border-radius: 4px; }
-      .race-row { display: grid; grid-template-columns: 12em 1fr 8.5em; align-items: center; gap: 14px; font-size: 0.9rem; }
-      .race-label { color: #a8a8a8; }
-      .race-val { text-align: right; font-family: 'Monocraft', monospace; font-variant-numeric: tabular-nums; }
-      .race-bar { height: 10px; background: #1b1b1b; border-radius: 2px; overflow: hidden; }
-      .race-bar i { display: block; height: 100%; width: var(--w); background: #8a8a8a; transform-origin: left; transform: scaleX(0); transition: transform 1100ms var(--ease-out); }
-      .race-bar i.hot { background: var(--fire); }
-      .media.is-on .race-bar i { transform: scaleX(1); transition-delay: 350ms; }
-      .media.is-on .race-row + .race-row .race-bar i { transition-delay: 900ms; }
+      .race { position: absolute; z-index: 3; top: 14px; left: 14px; right: 14px; display: grid; gap: 10px; grid-template-columns: 1fr; }
+      .race-row { display: grid; grid-template-columns: 12.5em 1fr 10em; align-items: center; gap: 14px; font-size: 1.0625rem; color: var(--muted); }
+      .race-val { text-align: right; font-variant-numeric: tabular-nums; }
+      .race-bar { height: 14px; border: 3px solid; border-color: var(--mc-shadow) var(--mc-hi) var(--mc-hi) var(--mc-shadow); background: var(--mc-slot); }
+      .race-bar i { display: block; height: 100%; width: var(--w); background: #6f6f6f; transform-origin: left; transform: scaleX(0); transition: transform 1000ms var(--ease-out); }
+      .race-bar i.fast { background: #e6e6e6; }
+      .media.is-on .race-bar i { transform: scaleX(1); transition-delay: 300ms; }
+      .media.is-on .race-row + .race-row .race-bar i { transition-delay: 800ms; }
 
-      .slide-close { grid-template-columns: 1fr; place-items: center; }
-      .close { width: min(1500px, 100%); display: grid; gap: clamp(18px, 3vh, 32px); }
-      .fitgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-      .fitgrid div { border: 1px solid #262626; border-radius: 6px; padding: 22px; display: grid; gap: 8px; opacity: 0; transform: translateY(8px); transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out); transition-delay: calc(var(--i) * 90ms + 200ms); }
-      .slide-close.is-active .fitgrid div { opacity: 1; transform: none; }
-      .fitgrid span { font-family: 'Monocraft', monospace; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--fire); }
-      .fitgrid p { font-size: clamp(1.1rem, 1.5vw, 1.5rem); line-height: 1.35; }
-      .fitgrid small { color: #8a8a8a; font-size: 0.9rem; }
-      .close-line { font-family: 'Monocraft', monospace; font-weight: 700; font-size: clamp(1.5rem, 2.3vw, 2.5rem); line-height: 1.3; text-wrap: balance; }
-      .contact { color: #b0b0b0; font-size: 1.2rem; }
-      .thanks { font-family: 'Monocraft', monospace; font-size: clamp(1.8rem, 2.8vw, 3rem); color: var(--fire); }
+      .slide-close { grid-template-columns: 1fr; justify-items: center; }
+      .close { width: min(1400px, 100%); display: grid; gap: clamp(20px, 3.5vh, 36px); }
+      .fitgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .fitgrid li { opacity: 0; transform: translateY(8px); transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out); transition-delay: calc(var(--i) * 80ms + 150ms); }
+      .slide-close.is-active .fitgrid li { opacity: 1; transform: none; }
+      .fit-proof { margin-top: 4px; color: var(--fg); font-size: 1.1875rem; line-height: 1.5; }
+      .fit-from { margin-top: 4px; color: var(--dim); font-size: 0.9375rem; }
+      .close-line { max-width: 70ch; }
+      .links { display: flex; gap: 12px; color: var(--muted); font-size: 1.25rem; }
+      .links span:not([aria-hidden]) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+      .thanks { font-family: 'Monocraft', ui-monospace, monospace; font-size: clamp(1.75rem, 2.2vw, 2.25rem); color: var(--fg); }
 
-      .talk-nav { position: fixed; left: 0; right: 0; bottom: 0; height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(24px, 3.5vw, 56px); z-index: 40; }
-      .talk-nav ol { list-style: none; display: flex; gap: 8px; margin: 0; padding: 0; }
-      .talk-nav button { width: 28px; height: 6px; border: 0; border-radius: 3px; background: #2a2a2a; cursor: pointer; padding: 0; transition: background-color 300ms var(--ease-out), width 300ms var(--ease-out); }
-      .talk-nav button[aria-current='true'] { background: var(--fire); width: 44px; }
-      .talk-hint { font-size: 0.75rem; color: #555; transition: opacity 300ms; }
+      #scroll-progress-fill { transition: transform 500ms var(--ease-out); }
+      .talk-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(28px, 3.5vw, 64px); color: var(--dim); font-size: 0.8125rem; }
+      .talk-hint { transition: opacity var(--duration-fast); }
       .talk.hide-hints .talk-hint { opacity: 0; }
       .talk.idle, .talk.idle * { cursor: none !important; }
 
       @media (max-width: 900px) {
         .talk { overflow: auto; height: auto; }
-        .slide { position: relative; opacity: 1; visibility: visible; grid-template-columns: 1fr; min-height: 100dvh; grid-template-rows: 45vh auto; }
+        .slide { position: relative; opacity: 1; visibility: visible; grid-template-columns: 1fr; min-height: 100dvh; }
+        .figcol { height: 50vh; }
         .quant { grid-template-columns: 1fr; }
         .quant-grid { width: 100%; }
-        .fitgrid { grid-template-columns: 1fr 1fr; }
+        .fitgrid { grid-template-columns: 1fr; }
         .talk-nav { display: none; }
       }
       @media (prefers-reduced-motion: reduce) {
-        .slide, .media, .fitgrid div, .race-bar i, .quant-grid i, .bitrow i { transition-duration: 1ms !important; transition-delay: 0ms !important; }
+        .slide, .media, .fitgrid li, .race-bar i, .quant-grid i, .bitrow i, .pipe li, .beats p { transition-duration: 1ms !important; transition-delay: 0ms !important; }
       }
     </style>
 
     <script>
-      // Fill the bars around wide clips with a blurred copy of the same clip.
+      // Fill the bars around wide clips with a blurred still of the same clip.
+      // A still, not a second video: each extra video costs a decoder, and too many stall playback.
       document.querySelectorAll<HTMLVideoElement>('.media-fit > video').forEach((vid) => {
-        const bg = vid.cloneNode() as HTMLVideoElement;
+        const bg = document.createElement('div');
         bg.className = 'blur-bg';
-        bg.removeAttribute('poster');
         bg.setAttribute('aria-hidden', 'true');
+        bg.style.backgroundImage = `url(${vid.poster})`;
         vid.before(bg);
       });
+
       const slides = Array.from(document.querySelectorAll<HTMLElement>('.slide'));
-      const fill = document.querySelector<HTMLElement>('.talk-progress-fill')!;
-      const dots = document.getElementById('talk-dots')!;
+      const fill = document.getElementById('scroll-progress-fill')!;
+      const pos = document.getElementById('talk-pos')!;
       const totalSteps = slides.reduce((n, s) => n + Number(s.dataset.steps || 1), 0);
       let si = 0;
       let step = 0;
@@ -399,33 +425,32 @@ const v = (name: string) => ({ src: `/talk/${name}.mp4`, poster: `/talk/${name}.
         if (saved && saved.si < slides.length) { si = saved.si; step = saved.step; }
       } catch {}
       const hashIndex = slides.findIndex((s) => '#' + s.id === location.hash);
-      if (hashIndex >= 0) { si = hashIndex; step = 0; }
+      if (hashIndex >= 0 && hashIndex !== si) { si = hashIndex; step = 0; }
 
-      slides.forEach((s, i) => {
-        const li = document.createElement('li');
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.setAttribute('aria-label', `Section ${i + 1}`);
-        b.addEventListener('click', () => go(i, 0));
-        li.append(b);
-        dots.append(li);
-      });
-
+      // Only the videos on screen hold a source. Every other video drops it, so the browser
+      // never decodes more than a few clips at once.
       function playOnly(slide: HTMLElement, active: Element | null) {
-        document.querySelectorAll<HTMLVideoElement>('video').forEach((vid) => {
-          const inSlide = slide.contains(vid);
+        document.querySelectorAll<HTMLVideoElement>('video[data-src]').forEach((vid) => {
           const always = vid.hasAttribute('data-always');
-          const inActive = active ? active.contains(vid) : false;
-          if (inSlide && (always || inActive)) {
-            if (!always) vid.currentTime = 0;
-            vid.play().catch(() => {});
-          } else {
+          const show = slide.contains(vid) && (always || (active ? active.contains(vid) : false));
+          if (show) {
+            if (vid.getAttribute('src') !== vid.dataset.src) {
+              vid.src = vid.dataset.src!;
+              vid.load();
+            } else if (!always) {
+              vid.currentTime = 0;
+            }
+            const p = vid.play();
+            if (p) p.catch(() => vid.addEventListener('canplay', () => vid.play().catch(() => {}), { once: true }));
+          } else if (vid.hasAttribute('src')) {
             vid.pause();
+            vid.removeAttribute('src');
+            vid.load();
           }
         });
       }
 
-      // UC San Diego: 256 weights of the 16×16 classifier, float vs 4-bit.
+      // UC San Diego: the 256 weights of the 16×16 classifier, float vs 4-bit.
       const grid = document.getElementById('quant-grid')!;
       const quant = grid.closest<HTMLElement>('.quant')!;
       const bitrow = document.getElementById('bitrow')!;
@@ -434,23 +459,19 @@ const v = (name: string) => ({ src: `/talk/${name}.mp4`, poster: `/talk/${name}.
       const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
       for (let y = 0; y < 16; y++) {
         for (let x = 0; x < 16; x++) {
-          // A smooth "square detector" pattern plus noise, in the range -1 to 1.
+          // A smooth "square detector" pattern plus noise, from -1 to 1.
           const edge = Math.max(Math.abs(x - 7.5), Math.abs(y - 7.5));
           const base = Math.cos((edge - 5) * 0.55) * (edge > 2 ? 0.9 : -0.5);
           weights.push(Math.max(-1, Math.min(1, base + (rand() - 0.5) * 0.7)));
         }
       }
-      const color = (w: number) => {
-        const t = Math.abs(w);
-        return w >= 0
-          ? `rgb(${Math.round(20 + 235 * t)}, ${Math.round(20 + 102 * t)}, ${Math.round(20 + 11 * t)})`
-          : `rgb(${Math.round(20 + 40 * t)}, ${Math.round(20 + 110 * t)}, ${Math.round(20 + 200 * t)})`;
-      };
+      // Grayscale, like a map item: dark for negative weights, light for positive.
+      const shade = (w: number) => { const g = Math.round(28 + ((w + 1) / 2) * 200); return `rgb(${g}, ${g}, ${g})`; };
       const q4 = (w: number) => Math.max(-8, Math.min(7, Math.round(w * 7.5))) / 7.5;
       const cells = weights.map((w, i) => {
         const c = document.createElement('i');
-        c.style.setProperty('--d', `${(i % 16 + Math.floor(i / 16)) * 18}ms`);
-        c.style.backgroundColor = color(w);
+        c.style.setProperty('--d', `${((i % 16) + Math.floor(i / 16)) * 18}ms`);
+        c.style.backgroundColor = shade(w);
         grid.append(c);
         return c;
       });
@@ -464,26 +485,27 @@ const v = (name: string) => ({ src: `/talk/${name}.mp4`, poster: `/talk/${name}.
       const accEl = document.getElementById('quant-acc')!;
       function setQuant(on: boolean) {
         quant.classList.toggle('is-q', on);
-        cells.forEach((c, i) => { c.style.backgroundColor = color(on ? q4(weights[i]) : weights[i]); });
+        cells.forEach((c, i) => { c.style.backgroundColor = shade(on ? q4(weights[i]) : weights[i]); });
         bitsEl.textContent = on ? '4' : '32';
-        memEl.textContent = on ? '4 bits · 8× less' : '32 bits';
+        memEl.textContent = on ? '4 bits, 8× less' : '32 bits';
         accEl.textContent = on ? '98.37%' : '98.77%';
       }
       let quantTimer: number | undefined;
+      let quantStart: number | undefined;
       function runQuant(active: boolean) {
         clearInterval(quantTimer);
+        clearTimeout(quantStart);
         setQuant(false);
         if (!active) return;
         let on = false;
         const flip = () => { on = !on; setQuant(on); };
-        setTimeout(flip, 900);
+        quantStart = window.setTimeout(flip, 900);
         quantTimer = window.setInterval(flip, 4200);
       }
 
       function render() {
         const slide = slides[si];
         slides.forEach((s, i) => s.classList.toggle('is-active', i === si));
-        slide.querySelectorAll<HTMLElement>('.fitgrid div').forEach((d, i) => d.style.setProperty('--i', String(i)));
         const medias = Array.from(slide.querySelectorAll<HTMLElement>('.media[data-step]'));
         const activeMedia = medias.find((m) => Number(m.dataset.step) === step) || medias[medias.length - 1] || null;
         medias.forEach((m) => m.classList.toggle('is-on', m === activeMedia));
@@ -494,7 +516,7 @@ const v = (name: string) => ({ src: `/talk/${name}.mp4`, poster: `/talk/${name}.
         });
         playOnly(slide, activeMedia);
         runQuant(slide.id === 's-ucsd' && step === 1);
-        Array.from(dots.querySelectorAll('button')).forEach((b, i) => b.setAttribute('aria-current', String(i === si)));
+        pos.textContent = `${String(si + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
         const done = slides.slice(0, si).reduce((n, s) => n + Number(s.dataset.steps || 1), 0) + step + 1;
         fill.style.transform = `scaleX(${done / totalSteps})`;
         history.replaceState(null, '', '#' + slide.id);
@@ -525,7 +547,7 @@ const v = (name: string) => ({ src: `/talk/${name}.mp4`, poster: `/talk/${name}.
         else if (e.key.toLowerCase() === 'h') document.body.classList.toggle('hide-hints');
         else if (e.key.toLowerCase() === 'f') document.documentElement.requestFullscreen?.().catch(() => {});
       });
-      document.querySelectorAll('.stage').forEach((s) => s.addEventListener('click', next));
+      document.querySelectorAll('.figcol').forEach((s) => s.addEventListener('click', next));
 
       // Hide the cursor while it rests, so it does not sit on the video in the recording.
       let idleTimer: number | undefined;
