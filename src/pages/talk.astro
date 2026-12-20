@@ -9,6 +9,8 @@ import me from '../assets/intro/me.jpg';
 import shapeZynq from '../assets/projects/shapedetection/zynq-board.jpeg';
 import shapeStage from '../assets/projects/shapedetection/stage-title.jpeg';
 import senDevice from '../assets/projects/sentinelbox/device-rooftop.webp';
+import innoField from '../assets/projects/innobotics/field-speaker-6694.jpeg';
+import innoTeam from '../assets/projects/innobotics/full-team-hermosillo.jpeg';
 
 const v = (name: string) => ({ src: `/talk/${name}.mp4`, poster: `/talk/${name}.jpg` });
 
@@ -55,12 +57,40 @@ const fits = [
           Early wildfire detection needs exactly that.
         </p>
         <ol class="agenda">
-          <li><span>01</span><b>VantTec</b>Vision on an autonomous boat</li>
-          <li><span>02</span><b>SentinelBox</b>Early detection with field sensors</li>
-          <li><span>03</span><b>UC San Diego</b>Efficient AI for hardware</li>
-          <li><span>04</span><b>humanoidHarness</b>A robot that gets cheaper</li>
-          <li><span>05</span><b>Uribot</b>My own startup</li>
+          <li><span>01</span><b>Innobotics</b>Where I started</li>
+          <li><span>02</span><b>VantTec</b>Vision on an autonomous boat</li>
+          <li><span>03</span><b>SentinelBox</b>Early detection with field sensors</li>
+          <li><span>04</span><b>UC San Diego</b>Efficient AI for hardware</li>
+          <li><span>05</span><b>humanoidHarness</b>A robot that gets cheaper</li>
+          <li><span>06</span><b>Uribot</b>My own startup</li>
         </ol>
+      </div>
+    </section>
+
+    <!-- 2. Innobotics -->
+    <section class="slide" id="s-innobotics" data-steps="2">
+      <div class="figcol">
+        <div class="stage slot">
+          <figure class="media photo-pair" data-step="0">
+            <Image src={innoField} alt="FRC Team 6694 robot on the CRESCENDO field" class="intro-img" loading="eager" />
+            <Image src={innoTeam} alt="The Innobotics team with the 6694 banner at Regional Hermosillo" class="intro-img" loading="eager" />
+            <figcaption><span>Fig. 01</span>Our robot on the field, and the team at Regional Hermosillo.</figcaption>
+          </figure>
+          <figure class="media media-fit" data-step="1">
+            <video data-src={v('inno-auto').src} poster={v('inno-auto').poster} muted loop playsinline preload="none"></video>
+            <figcaption><span>Fig. 02</span>An autonomous routine, tested in our workshop.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="panel">
+        <p class="meta">Mexicali, MX · Feb 2022 – Jan 2025</p>
+        <p class="num">01</p>
+        <h2>Captain and Software Lead @ Innobotics FRC Team 6694</h2>
+        <div class="beats">
+          <p data-beat="0"><strong>I started on mechanics.</strong> I grew to software lead, and then to captain.</p>
+          <p data-beat="1"><strong>I owned the Java robot code.</strong> 7 subsystems, autonomous routines, and PID with feedforward control.</p>
+        </div>
+        <div class="fits"><p>Fits SURAIERA</p><ul><li class="mc-tag">Leadership</li><li class="mc-tag">Real robots</li></ul></div>
       </div>
     </section>
 
@@ -70,25 +100,25 @@ const fits = [
         <div class="stage slot">
           <figure class="media media-fit" data-step="0">
             <video data-src={v('vt-camera').src} poster={v('vt-camera').poster} muted loop playsinline preload="none"></video>
-            <figcaption><span>Fig. 01</span>Camera: YOLO runs on every frame.</figcaption>
+            <figcaption><span>Fig. 03</span>Camera: YOLO runs on every frame.</figcaption>
           </figure>
           <figure class="media" data-step="1">
             <video data-src={v('vt-lidar').src} poster={v('vt-lidar').poster} muted loop playsinline preload="none"></video>
-            <figcaption><span>Fig. 02</span>LiDAR: Velodyne VLP-16, 16 rings at 10 Hz.</figcaption>
+            <figcaption><span>Fig. 04</span>LiDAR: Velodyne VLP-16, 16 rings at 10 Hz.</figcaption>
           </figure>
           <figure class="media media-fit" data-step="2">
             <video data-src={v('vt-fusion').src} poster={v('vt-fusion').poster} muted loop playsinline preload="none"></video>
-            <figcaption><span>Fig. 03</span>Fusion: the LiDAR points inside each box give its distance.</figcaption>
+            <figcaption><span>Fig. 05</span>Fusion: the LiDAR points inside each box give its distance.</figcaption>
           </figure>
           <figure class="media media-fit" data-step="3">
             <video data-src={v('vt-latency').src} poster={v('vt-latency').poster} muted loop playsinline preload="none"></video>
-            <figcaption><span>Fig. 04</span>Motion: each scan is shifted to the moment of the photo.</figcaption>
+            <figcaption><span>Fig. 06</span>Motion: each scan is shifted to the moment of the photo.</figcaption>
           </figure>
         </div>
       </div>
       <div class="panel">
         <p class="meta">Tecnológico de Monterrey · 2025 – Present</p>
-        <p class="num">01</p>
+        <p class="num">02</p>
         <h2>USV Perception Lead @ VantTec</h2>
         <div class="beats">
           <p data-beat="0"><strong>The camera says what.</strong> A YOLO model finds eight classes of buoys and markers.</p>
@@ -106,7 +136,7 @@ const fits = [
         <div class="stage slot">
           <figure class="media media-fit" data-step="0">
             <video data-src={v('sb-demo').src} poster={v('sb-demo').poster} muted loop playsinline preload="none"></video>
-            <figcaption><span>Fig. 05</span>Live demo: the health score drops before the failure.</figcaption>
+            <figcaption><span>Fig. 07</span>Live demo: the health score drops before the failure.</figcaption>
           </figure>
           <figure class="media media-pipe" data-step="1">
             <Image src={senDevice} alt="" class="pipe-bg" loading="eager" />
@@ -124,13 +154,13 @@ const fits = [
                 <div><p class="mc-toast-result">Alert</p><p class="pipe-what">A health score and its cause, before the failure</p></div>
               </li>
             </ol>
-            <figcaption><span>Fig. 06</span>The device on the rooftop runs the model itself.</figcaption>
+            <figcaption><span>Fig. 08</span>The device on the rooftop runs the model itself.</figcaption>
           </figure>
         </div>
       </div>
       <div class="panel">
         <p class="meta">Electronics and firmware · 2026</p>
-        <p class="num">02</p>
+        <p class="num">03</p>
         <h2>SentinelBox</h2>
         <p class="sub">Edge-AI predictive maintenance · 1st place, Carrier Keep It Cool Hackathon</p>
         <div class="beats">
@@ -148,7 +178,7 @@ const fits = [
           <figure class="media photo-pair" data-step="0">
             <Image src={shapeZynq} alt="Xilinx ZYNQ development board" class="intro-img" loading="eager" />
             <Image src={shapeStage} alt="Closing presentation at UC San Diego, Jacobs School of Engineering" class="intro-img" loading="eager" />
-            <figcaption><span>Fig. 07</span>The Xilinx ZYNQ board, and the closing talk at UC San Diego.</figcaption>
+            <figcaption><span>Fig. 09</span>The Xilinx ZYNQ board, and the closing talk at UC San Diego.</figcaption>
           </figure>
           <figure class="media quant" data-step="1" aria-label="Animation: the 256 weights of the 16×16 classifier change from 32-bit floats to 4-bit integers">
             <div class="quant-grid" id="quant-grid"></div>
@@ -160,13 +190,13 @@ const fits = [
                 <div class="mc-tag"><dt>Accuracy, 3,000 images</dt><dd id="quant-acc">98.77%</dd></div>
               </dl>
             </div>
-            <figcaption><span>Fig. 08</span>The 256 weights of the 16×16 classifier, as floats and as 4-bit integers.</figcaption>
+            <figcaption><span>Fig. 10</span>The 256 weights of the 16×16 classifier, as floats and as 4-bit integers.</figcaption>
           </figure>
         </div>
       </div>
       <div class="panel">
         <p class="meta">VLSI Information Processing Lab · Jun 2023 – Aug 2023</p>
-        <p class="num">03</p>
+        <p class="num">04</p>
         <h2>Research Intern @ UC San Diego</h2>
         <div class="beats">
           <p data-beat="0"><strong>A real-time image classifier</strong> on a webcam, designed for a chip, not for a laptop.</p>
@@ -182,7 +212,7 @@ const fits = [
         <div class="stage slot">
           <figure class="media media-fit" data-step="0">
             <video data-src={v('hh-agent').src} poster={v('hh-agent').poster} muted loop playsinline preload="none"></video>
-            <figcaption><span>Fig. 09</span>At 2× speed: the agent looks through the camera, plans and acts.</figcaption>
+            <figcaption><span>Fig. 11</span>At 2× speed: the agent looks through the camera, plans and acts.</figcaption>
           </figure>
           <figure class="media" data-step="1">
             <video data-src={v('hh-drawer').src} poster={v('hh-drawer').poster} muted loop playsinline preload="none"></video>
@@ -191,13 +221,13 @@ const fits = [
               <div class="race-row"><span class="race-label">2nd run, saved skill</span><span class="race-bar"><i class="fast" style="--w:11%"></i></span><span class="race-val ">53 s · $0.10</span></div>
               <div class="race-row"><span class="race-label">Trusted skill, no AI</span><span class="race-bar"><i class="fast" style="--w:1%"></i></span><span class="race-val text-fg">~3 s · $0</span></div>
             </div>
-            <figcaption><span>Fig. 10</span>Sped up: two cups into a drawer.</figcaption>
+            <figcaption><span>Fig. 12</span>Sped up: two cups into a drawer.</figcaption>
           </figure>
         </div>
       </div>
       <div class="panel">
         <p class="meta">VantTec humanoid team · 2026</p>
-        <p class="num">04</p>
+        <p class="num">05</p>
         <h2>humanoidHarness</h2>
         <p class="sub">LLM agents for humanoid manipulation</p>
         <div class="beats">
@@ -215,13 +245,13 @@ const fits = [
         <div class="stage slot">
           <figure class="media media-fit" data-step="0">
             <video data-src={v('ub-demo').src} poster={v('ub-demo').poster} muted loop playsinline preload="none"></video>
-            <figcaption><span>Fig. 11</span>A real WhatsApp chat: a quote and a booking.</figcaption>
+            <figcaption><span>Fig. 13</span>A real WhatsApp chat: a quote and a booking.</figcaption>
           </figure>
         </div>
       </div>
       <div class="panel">
         <p class="meta">Founder · 2025 – Present</p>
-        <p class="num">05</p>
+        <p class="num">06</p>
         <h2>Uribot</h2>
         <p class="sub">AI automation SaaS for small businesses</p>
         <div class="beats">
