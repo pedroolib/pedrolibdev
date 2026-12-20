@@ -186,9 +186,10 @@ const fits = [
           </figure>
           <figure class="media" data-step="1">
             <video data-src={v('hh-drawer').src} poster={v('hh-drawer').poster} muted loop playsinline preload="none"></video>
-            <div class="race mc-toast" aria-label="First run: 8 minutes and 62 cents. Second run: 53 seconds and 10 cents.">
+            <div class="race mc-toast" aria-label="First run: 8 minutes and 62 cents. Second run: 53 seconds and 10 cents. Trusted skill with no AI: about 3 seconds and no cost.">
               <div class="race-row"><span class="race-label">1st run, explores</span><span class="race-bar"><i style="--w:100%"></i></span><span class="race-val">8 min · $0.62</span></div>
-              <div class="race-row"><span class="race-label">2nd run, saved skill</span><span class="race-bar"><i class="fast" style="--w:11%"></i></span><span class="race-val text-fg">53 s · $0.10</span></div>
+              <div class="race-row"><span class="race-label">2nd run, saved skill</span><span class="race-bar"><i class="fast" style="--w:11%"></i></span><span class="race-val ">53 s · $0.10</span></div>
+              <div class="race-row"><span class="race-label">Trusted skill, no AI</span><span class="race-bar"><i class="fast" style="--w:1%"></i></span><span class="race-val text-fg">~3 s · $0</span></div>
             </div>
             <figcaption><span>Fig. 10</span>Sped up: two cups into a drawer.</figcaption>
           </figure>
@@ -201,7 +202,7 @@ const fits = [
         <p class="sub">LLM agents for humanoid manipulation</p>
         <div class="beats">
           <p data-beat="0"><strong>An LLM controls a Unitree G1</strong> with dexterous hands. It sees, plans and acts.</p>
-          <p data-beat="1"><strong>It explores a task once,</strong> then saves it as a Python skill that runs without AI: <strong>9× faster, 6× cheaper</strong>.</p>
+          <p data-beat="1"><strong>It explores a task once,</strong> then saves it as a Python skill. Once trusted, it runs with no AI: <strong>about 3 s and $0</strong>.</p>
         </div>
         <p class="role">My part: the safety limits, the MCP server, SAM2 localization and the model benchmark.</p>
         <div class="fits"><p>Fits SURAIERA</p><ul><li class="mc-tag">Robotic simulation</li><li class="mc-tag">Artificial intelligence</li></ul></div>
@@ -367,7 +368,8 @@ const fits = [
       .race-bar i { display: block; height: 100%; width: var(--w); background: #6f6f6f; transform-origin: left; transform: scaleX(0); transition: transform 1000ms var(--ease-out); }
       .race-bar i.fast { background: #e6e6e6; }
       .media.is-on .race-bar i { transform: scaleX(1); transition-delay: 300ms; }
-      .media.is-on .race-row + .race-row .race-bar i { transition-delay: 800ms; }
+      .media.is-on .race-row:nth-child(2) .race-bar i { transition-delay: 800ms; }
+      .media.is-on .race-row:nth-child(3) .race-bar i { transition-delay: 1300ms; }
 
       .slide-close { grid-template-columns: 1fr; justify-items: center; }
       .close { width: min(1400px, 100%); display: grid; gap: clamp(20px, 3.5vh, 36px); }
