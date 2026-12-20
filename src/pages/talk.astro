@@ -419,6 +419,16 @@ const fits = [
       .talk.hide-hints .talk-hint { opacity: 0; }
       .talk.idle, .talk.idle * { cursor: none !important; }
 
+      /* Recording mode (/talk?cam): a bevelled slot in the bottom-right corner holds the webcam,
+         which is added in editing. The text column leaves room for it. Slot inner box at 1920×1080:
+         x 1373, y 731, 480×270. */
+      .cam-slot { display: none; }
+      .talk.cam .cam-slot { display: block; position: fixed; z-index: 30; right: 64px; bottom: 76px; width: 486px; height: 276px; border: 3px solid; border-color: var(--mc-shadow) var(--mc-hi) var(--mc-hi) var(--mc-shadow); background: #000; }
+      .talk.cam .panel { padding-bottom: 300px; }
+      .talk.cam .who-photo { display: none; }
+      .talk.cam .slide-close .close { padding-bottom: 240px; }
+      .talk.cam .talk-hint { display: none; }
+
       @media (max-width: 900px) {
         .talk { overflow: auto; height: auto; }
         .slide { position: relative; opacity: 1; visibility: visible; grid-template-columns: 1fr; min-height: 100dvh; }
@@ -586,6 +596,18 @@ const fits = [
       const wake = () => { document.body.classList.remove('idle'); clearTimeout(idleTimer); idleTimer = window.setTimeout(() => document.body.classList.add('idle'), 1500); };
       document.addEventListener('mousemove', wake);
       wake();
+
+      if (new URLSearchParams(location.search).has('cam')) {
+        document.body.classList.add('cam');
+        const slot = document.createElement('div');
+        slot.className = 'cam-slot';
+        slot.setAttribute('aria-hidden', 'true');
+        document.body.append(slot);
+        try { sessionStorage.removeItem('talk-pos'); } catch {}
+        si = 0; step = 0;
+      }
+      // Lets the video editor drive the deck: window.talkGo(section, step).
+      (window as any).talkGo = go;
 
       render();
     </script>
