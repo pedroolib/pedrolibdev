@@ -10,7 +10,7 @@ import me from '../assets/intro/me.jpg';
 import shapeZynq from '../assets/projects/shapedetection/zynq-board.jpeg';
 import shapeStage from '../assets/projects/shapedetection/stage-title.jpeg';
 import senDevice from '../assets/projects/sentinelbox/device-rooftop.webp';
-import senTwin from '../assets/projects/sentinelbox/3d-twin.webp';
+import senTwin from '../assets/projects/sentinelbox/twin-data.webp';
 import innoField from '../assets/projects/innobotics/field-speaker-6694.jpeg';
 import innoTeam from '../assets/projects/innobotics/full-team-hermosillo.jpeg';
 
@@ -194,9 +194,10 @@ const c = copy[lab];
             <video data-src={v('sb-demo').src} poster={v('sb-demo').poster} muted loop playsinline preload="none"></video>
             <figcaption><span>Fig. 07</span>Live demo: the health score drops before the failure.</figcaption>
           </figure>
-          <figure class="media media-fit" data-step="1">
-            <Image src={senTwin} alt="3D digital twin of the CETEC building with two rooftop HVAC units and their health scores" class="intro-img" loading="eager" />
-            <figcaption><span>Fig. 08</span>The digital twin: each rooftop unit shows its health.</figcaption>
+          <figure class="media media-still" data-step="1">
+            <Image src={senTwin} alt="" class="still-bg" loading="eager" />
+            <Image src={senTwin} alt="3D digital twin of the CETEC building. HVAC-01 is selected: 84% health, a warning for early degradation, vibration as the cause, and live temperature and current readings" class="still-img" loading="eager" />
+            <figcaption><span>Fig. 08</span>The digital twin, with HVAC-01 open: health, cause and live readings.</figcaption>
           </figure>
           <figure class="media media-pipe" data-step="2">
             <Image src={senDevice} alt="" class="pipe-bg" loading="eager" />
@@ -225,7 +226,7 @@ const c = copy[lab];
         <p class="sub">Edge-AI predictive maintenance · 1st place, Carrier Keep It Cool Hackathon</p>
         <div class="beats">
           <p data-beat="0"><strong>Early detection for air conditioners.</strong> Sensors watch each unit, and a dashboard shows its health.</p>
-          <p data-beat="1"><strong>A 3D twin of the building</strong> shows where each unit is. Click one to see its health and what is going wrong.</p>
+          <p data-beat="1"><strong>A 3D twin of the building</strong> shows where each unit is. Click one to see its health, the cause, and each sensor live: here, vibration is <strong>7% above normal</strong>.</p>
           <p data-beat="2"><strong>A neural network on an ESP32.</strong> 259 parameters in plain C. It finds the early signal and alerts before the failure.</p>
         </div>
         <div class="fits"><ul>{c.tags.sentinel.map((t) => <li class="mc-tag">{t}</li>)}</ul></div>
@@ -428,6 +429,8 @@ const c = copy[lab];
       .photo-pair img { width: 100%; height: 100%; object-fit: cover; }
 
       .media-pipe { display: grid; place-items: center; padding: 6% 6% 9%; }
+      .media-still > .still-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(24px) brightness(0.35); transform: scale(1.1); }
+      .media-still > .still-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
       .media-pipe > .pipe-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.3); }
       .pipe { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; width: min(760px, 100%); }
       .pipe li { opacity: 0; transform: translateY(8px); transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out); }
