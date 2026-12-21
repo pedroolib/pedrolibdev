@@ -50,8 +50,8 @@ const copy: Record<'suraiera' | 'jrl', Copy> = {
   },
   jrl: {
     name: 'JRL',
-    lede: 'I build robots that <span class="text-fg">see in 3D and act in the real world</span>. Right now, an <span class="text-fg">LLM agent that controls a humanoid</span>.',
-    agenda: ['Where I started', '3D perception on an autonomous boat', 'AI on a microcontroller', 'Efficient AI for embedded hardware', 'LLM agents for humanoid manipulation', 'My own startup'],
+    lede: 'I work on robot perception, from <span class="text-fg">a boat with a camera and a LiDAR</span> to <span class="text-fg">a G1 humanoid that an LLM drives</span>.',
+    agenda: ['My first robot team', 'Camera and LiDAR on a boat', 'A neural network on an ESP32', '4-bit weights for an FPGA', 'An LLM-driven G1 humanoid', 'My WhatsApp assistant startup'],
     tags: {
       innobotics: ['Real robots', 'Control'],
       vanttec: ['3D vision', 'Sensors', 'Autonomous navigation'],
@@ -61,18 +61,18 @@ const copy: Record<'suraiera' | 'jrl', Copy> = {
       uribot: ['Service', 'Real users'],
     },
     hhBeats: [
-      '<strong>An LLM controls a Unitree G1</strong> with dexterous hands. It points at the object, SAM2 and the RGB-D camera place it in 3D, and every arm plan is checked for collisions.',
-      '<strong>It explores a task once,</strong> then saves it as a Python skill. Once trusted, it runs with no AI: <strong>about 3 s and $0</strong>.',
+      '<strong>An LLM drives a Unitree G1.</strong> It picks a pixel on the head camera, SAM2 cuts out the object, and the depth camera gives its 3D position. The arm plan is checked for collisions before it moves.',
+      '<strong>The first run explores the task</strong> and writes it down as a Python skill. After the skill passes enough runs, it skips the LLM: <strong>about 3 s, $0</strong>.',
     ],
     fits: [
-      { topic: 'Humanoids', proof: 'An LLM agent that drives a Unitree G1', from: 'humanoidHarness', tier: 'challenge', icon: 'totem-of-undying' },
-      { topic: 'Manipulation', proof: 'Pick, place and drawers with five-finger hands', from: 'humanoidHarness', tier: 'goal', icon: 'piston' },
-      { topic: '3D vision', proof: 'SAM2 with RGB-D, YOLO with LiDAR', from: 'humanoidHarness · VantTec', tier: 'skill', icon: 'eye-of-ender' },
-      { topic: 'Autonomous navigation', proof: 'Perception on an autonomous boat', from: 'VantTec', tier: 'challenge', icon: 'oak-boat' },
-      { topic: 'Embedded computers', proof: 'Jetson, ESP32 and 4-bit weights', from: 'VantTec · SentinelBox · UC San Diego', tier: 'goal', icon: 'redstone-dust' },
-      { topic: 'Sim to real', proof: 'Gazebo first, then the boat on the lake', from: 'VantTec', tier: 'skill', icon: 'command-block' },
+      { topic: 'Humanoids', proof: 'Unitree G1 with BrainCo hands, in MuJoCo', from: 'humanoidHarness', tier: 'challenge', icon: 'totem-of-undying' },
+      { topic: 'Manipulation', proof: 'Cans, cups and a drawer', from: 'humanoidHarness', tier: 'goal', icon: 'piston' },
+      { topic: '3D vision', proof: 'SAM2 and depth on the G1, YOLO and LiDAR on the boat', from: 'humanoidHarness · VantTec', tier: 'skill', icon: 'eye-of-ender' },
+      { topic: 'Autonomous navigation', proof: 'Our RoboBoat boat', from: 'VantTec', tier: 'challenge', icon: 'oak-boat' },
+      { topic: 'Embedded computers', proof: 'Jetson, ESP32 and a ZYNQ', from: 'VantTec · SentinelBox · UC San Diego', tier: 'goal', icon: 'redstone-dust' },
+      { topic: 'Sim to real', proof: 'Gazebo before the lake', from: 'VantTec', tier: 'skill', icon: 'command-block' },
     ],
-    closeLine: 'I want to learn how a humanoid goes from a demo to <span class="text-fg">something reliable in a factory or a home</span>. Japan is very good at making a discovery work in daily life, and <span class="text-fg">JRL does that with real humanoids</span>.',
+    closeLine: 'I would like to see how JRL takes a humanoid from a lab demo to <span class="text-fg">something people can trust in a factory or a home</span>.',
   },
 };
 
@@ -145,7 +145,7 @@ const c = copy[lab];
           <p data-beat="0"><strong>I started on mechanics.</strong> I grew to software lead, and then to captain.</p>
           <p data-beat="1"><strong>I owned the Java robot code.</strong> 7 subsystems, autonomous routines, and PID with feedforward control.</p>
         </div>
-        <div class="fits"><p>Fits {c.name}</p><ul>{c.tags.innobotics.map((t) => <li class="mc-tag">{t}</li>)}</ul></div>
+        <div class="fits"><ul>{c.tags.innobotics.map((t) => <li class="mc-tag">{t}</li>)}</ul></div>
       </div>
     </section>
 
@@ -176,12 +176,12 @@ const c = copy[lab];
         <p class="num">02</p>
         <h2>USV Perception Lead @ VantTec</h2>
         <div class="beats">
-          <p data-beat="0"><strong>The camera says what.</strong> A YOLO model finds eight classes of buoys and markers.</p>
-          <p data-beat="1"><strong>The LiDAR says where.</strong> A laser sensor measures distance in 3D.</p>
-          <p data-beat="2"><strong>Fusion says both.</strong> Live on the NVIDIA Jetson with TensorRT: <strong>4.3 m</strong> measured, 4.26 m by tape.</p>
-          <p data-beat="3"><strong>The boat moves.</strong> I compensate latency and motion, so the points stay on the buoy in a turn.</p>
+          <p data-beat="0"><strong>Camera.</strong> YOLO finds eight classes of buoys and markers.</p>
+          <p data-beat="1"><strong>LiDAR.</strong> The laser points give the distance.</p>
+          <p data-beat="2"><strong>Both together</strong>, live on the Jetson with TensorRT. At the lake it said <strong>4.3 m</strong> and the tape said 4.26 m.</p>
+          <p data-beat="3"><strong>The boat moves</strong>, so I shift each scan to the time of the photo. The points stay on the buoy in a turn.</p>
         </div>
-        <div class="fits"><p>Fits {c.name}</p><ul>{c.tags.vanttec.map((t) => <li class="mc-tag">{t}</li>)}</ul></div>
+        <div class="fits"><ul>{c.tags.vanttec.map((t) => <li class="mc-tag">{t}</li>)}</ul></div>
       </div>
     </section>
 
@@ -222,7 +222,7 @@ const c = copy[lab];
           <p data-beat="0"><strong>Early detection for air conditioners.</strong> Sensors watch each unit, and a dashboard shows its health.</p>
           <p data-beat="1"><strong>A neural network on an ESP32.</strong> 259 parameters in plain C. It finds the early signal and alerts before the failure.</p>
         </div>
-        <div class="fits"><p>Fits {c.name}</p><ul>{c.tags.sentinel.map((t) => <li class="mc-tag">{t}</li>)}</ul></div>
+        <div class="fits"><ul>{c.tags.sentinel.map((t) => <li class="mc-tag">{t}</li>)}</ul></div>
       </div>
     </section>
 
@@ -254,10 +254,10 @@ const c = copy[lab];
         <p class="num">04</p>
         <h2>Research Intern @ UC San Diego</h2>
         <div class="beats">
-          <p data-beat="0"><strong>A real-time image classifier</strong> on a webcam, designed for a chip, not for a laptop.</p>
+          <p data-beat="0"><strong>A real-time shape classifier</strong> on a webcam, meant to run on a chip.</p>
           <p data-beat="1"><strong>4 bits instead of 32</strong> for each weight: <strong>8× less memory</strong>. Accuracy went from 98.77% to 98.37%.</p>
         </div>
-        <div class="fits"><p>Fits {c.name}</p><ul>{c.tags.ucsd.map((t) => <li class="mc-tag">{t}</li>)}</ul></div>
+        <div class="fits"><ul>{c.tags.ucsd.map((t) => <li class="mc-tag">{t}</li>)}</ul></div>
       </div>
     </section>
 
@@ -290,7 +290,7 @@ const c = copy[lab];
           <p data-beat="1" set:html={c.hhBeats[1]}></p>
         </div>
         <p class="role">My part: the safety limits, the MCP server, SAM2 localization and the model benchmark.</p>
-        <div class="fits"><p>Fits {c.name}</p><ul>{c.tags.humanoid.map((t) => <li class="mc-tag">{t}</li>)}</ul></div>
+        <div class="fits"><ul>{c.tags.humanoid.map((t) => <li class="mc-tag">{t}</li>)}</ul></div>
       </div>
     </section>
 
@@ -312,8 +312,8 @@ const c = copy[lab];
         <div class="beats">
           <p data-beat="0"><strong>It answers WhatsApp, Instagram and Messenger,</strong> gives quotes and books appointments. <strong>2</strong> businesses use it, with about <strong>US$1,500</strong> in revenue.</p>
         </div>
-        <p class="role">Nobody gives you a finished problem. You talk to the customer, ship fast, and fix what breaks.</p>
-        <div class="fits"><p>Fits {c.name}</p><ul>{c.tags.uribot.map((t) => <li class="mc-tag">{t}</li>)}</ul></div>
+        <p class="role">I talk to the owners, ship changes, and fix what breaks.</p>
+        <div class="fits"><ul>{c.tags.uribot.map((t) => <li class="mc-tag">{t}</li>)}</ul></div>
       </div>
     </section>
 
